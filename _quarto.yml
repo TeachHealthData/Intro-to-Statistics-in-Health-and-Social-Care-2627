@@ -31,7 +31,7 @@ website:
   favicon: assets/rebm-mark.svg
   page-navigation: true
   back-to-top-navigation: true
-  repo-url: "https://github.com/DDI-Talent/research-and-evidence-based-medicine"
+  repo-url: "https://github.com/TeachHealthData/Intro-to-Statistics-in-Health-and-Social-Care-2627.git"
   repo-actions: [edit, issue]
   navbar:
     logo: assets/edinburgh-medical-school-white.png

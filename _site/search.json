@@ -1,0 +1,664 @@
+[
+  {
+    "objectID": "Week_5/index.html",
+    "href": "Week_5/index.html",
+    "title": "05 · How do we measure risk?",
+    "section": "",
+    "text": "The clinical question\nHow likely is a clinical event, how does that likelihood differ between groups, and how should we communicate the difference?",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_5/index.html#measuring-and-comparing-risk",
+    "href": "Week_5/index.html#measuring-and-comparing-risk",
+    "title": "05 · How do we measure risk?",
+    "section": "5.1 Measuring and comparing risk",
+    "text": "5.1 Measuring and comparing risk\nRisk is the proportion of people initially at risk who experience a defined event during a stated period. A risk is incomplete unless the population, outcome, and time horizon are visible.\nImagine a one-year trial in which disease develops in 10 of 100 treated patients and 20 of 100 patients receiving usual care.\n\n\n\n\n\n\n\n\nMeasure\nCalculation\nInterpretation\n\n\n\n\nRisk with treatment\n10 / 100 = 10%\n10 per 100 treated patients\n\n\nRisk with usual care\n20 / 100 = 20%\n20 per 100 usual-care patients\n\n\nRisk difference\n10% − 20% = −10 points\n10 fewer cases per 100 treated\n\n\nRelative risk\n10% / 20% = 0.50\nHalf the risk with treatment\n\n\n\nThe sign of the risk difference depends on the order of subtraction and must be stated. Relative risks are interpreted around 1: values below 1 indicate lower risk in the numerator group, 1 indicates equal risk, and values above 1 indicate higher risk.\nAbsolute and relative effects answer different questions. The relative risk describes proportional change; the risk difference shows how many people are affected and keeps baseline risk visible. The same relative effect can produce very different absolute benefits in low- and high-risk populations.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_5/index.html#odds-and-odds-ratios",
+    "href": "Week_5/index.html#odds-and-odds-ratios",
+    "title": "05 · How do we measure risk?",
+    "section": "5.2 Odds and odds ratios",
+    "text": "5.2 Odds and odds ratios\nRisk compares events with everyone initially at risk. Odds compare events with non-events.\nIn the example:\n\ntreatment odds = (10/90 = 0.11);\nusual-care odds = (20/80 = 0.25);\nodds ratio = (0.11/0.25 = 0.44).\n\nAn odds ratio of 0.44 means that the odds were 56% lower. It does not mean that the risk was 56% lower; the relative risk is 0.50 and the absolute reduction is 10 percentage points.\nWhen an outcome is rare, odds and risk are similar and the odds ratio approximates the risk ratio. As an outcome becomes common, they diverge and the odds ratio usually appears further from 1.\nOdds ratios arise naturally from logistic regression and are commonly used in case-control studies. In a case-control design, investigators select people according to outcome status, so the study data do not usually provide population risks directly.\n\n\n\n\n\n\nWarning\n\n\n\nNever translate an odds ratio into a percentage change in risk unless a valid conversion using baseline risk has been performed.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_5/index.html#reporting-and-communicating-risk",
+    "href": "Week_5/index.html#reporting-and-communicating-risk",
+    "title": "05 · How do we measure risk?",
+    "section": "5.3 Reporting and communicating risk",
+    "text": "5.3 Reporting and communicating risk\nCorrect numbers can still mislead when framed selectively. A balanced account includes:\n\nthe outcome, groups, and follow-up period;\nrisk in both groups using the same denominator;\nabsolute and relative effects;\nconfidence intervals;\nbenefits and harms in comparable formats;\nthe relevance of the study population to the patient.\n\nA fall from 20% to 10% is a 10 percentage-point absolute reduction and a 50% relative reduction. Saying merely “a 10% reduction” is ambiguous.\nThe number needed to treat is the reciprocal of the absolute risk reduction expressed as a proportion. Here, (1/0.10 = 10): about 10 patients would need treatment for one additional patient to avoid disease over one year. NNT must always retain the outcome, comparison, and time period and should be interpreted with its uncertainty.\nPositive and negative framing can produce different impressions: “90 per 100 remained disease-free” and “10 per 100 developed disease” describe the same data. Present both where framing could affect a decision. Benefits and harms should use the same denominator and follow-up period.\n\nPatient-centred wording: “Over one year, disease occurred in about 20 per 100 people with usual care and 10 per 100 with treatment—around 10 fewer cases per 100 treated. This is an estimate, and the benefit needs to be considered alongside treatment harms and burdens.”",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_5/index.html#bringing-it-together",
+    "href": "Week_5/index.html#bringing-it-together",
+    "title": "05 · How do we measure risk?",
+    "section": "Bringing it together",
+    "text": "Bringing it together",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_5/index.html#worked-reasoning-a-rare-adverse-outcome",
+    "href": "Week_5/index.html#worked-reasoning-a-rare-adverse-outcome",
+    "title": "05 · How do we measure risk?",
+    "section": "Worked reasoning: a rare adverse outcome",
+    "text": "Worked reasoning: a rare adverse outcome\nA treatment reduces a five-year event risk from 2 in 1,000 to 1 in 1,000.\n\nReport both risks. The baseline risk is 0.2%; with treatment it is 0.1%.\nCalculate the absolute effect. The risk difference is −0.1 percentage points: about one fewer event per 1,000 treated over five years.\nCalculate the relative effect. The relative risk is 0.50, a 50% relative reduction.\nNotice the framing. “Halves the risk” is mathematically correct but sounds much larger when the baseline risk is hidden.\nTranslate cautiously. The point-estimate NNT is 1,000 over five years, but its confidence interval may be wide and treatment harms also need a comparable denominator.\n\nNow imagine the same relative risk in a population whose baseline risk is 20%. Risk would fall to 10%: 100 fewer events per 1,000, an NNT of 10. The relative effect is identical; the likely absolute benefit is not.\n\nA useful reporting sentence\n“Over [time], [outcome] occurred in [x per N] with [intervention] and [y per N] with [comparator]. This corresponds to [risk difference per N] and a relative risk of [value] (95% CI [interval]). Benefits and harms should be considered using the same population, denominator, and time horizon.”",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_5/index.html#common-traps",
+    "href": "Week_5/index.html#common-traps",
+    "title": "05 · How do we measure risk?",
+    "section": "Common traps",
+    "text": "Common traps\n\nConfusing percentage points with percentage change.\nInterpreting an odds ratio as though it were a risk ratio.\nReporting “risk” without a defined time period.\nReversing the reference group or outcome coding in a 2 × 2 table.\nPresenting a relative benefit alongside an absolute harm.\nTreating NNT as a fixed property of a drug rather than a function of baseline risk, effect, outcome, and time.\n\n\nCheck your understanding\n\nWhy can the same relative risk produce very different NNTs?\nWhen do the odds ratio and relative risk become most similar?\nWhat essential information is missing from “the treatment reduces risk by 30%”?\n\n\n\nShow the answers\n\n\nNNT depends on the absolute risk difference, which changes with baseline risk.\nWhen the event is uncommon in both groups.\nThe two absolute risks, outcome, population, time horizon, uncertainty, and whether 30% is relative or absolute.\n\n\n\n\nLab-book prompts\n\nWhich group, event, and period define each reported risk?\nWhich measure keeps the baseline risk most visible?\nAre benefits and harms expressed using compatible formats?\nCould outcome coding, table orientation, or framing change the interpretation?\n\n\nNext connection: Topic 06 uses regression to estimate risk or outcomes while accounting for measured differences between patients.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "05 · Measuring risk"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html",
+    "href": "Week_3/index.html",
+    "title": "03 · Comparing groups",
+    "section": "",
+    "text": "The clinical question\nHow different are outcomes between clinically relevant groups, and is that difference both credible and important?",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html#comparing-two-groups",
+    "href": "Week_3/index.html#comparing-two-groups",
+    "title": "03 · Comparing groups",
+    "section": "3.1 Comparing two groups",
+    "text": "3.1 Comparing two groups\nWhen groups are compared, some difference will almost always be observed. The question is whether it is large relative to the natural variation between individuals and sufficiently precise and credible to matter.\nBegin with the design:\n\nWhat is the outcome type?\nHow many groups or measurement occasions are there?\nAre observations independent, paired, or clustered?\nWhat effect measure answers the clinical question?\nAre distributional and variance assumptions reasonable?\n\n\n\n\n\n\n\n\n\nDesign\nTypical question\nStarting method\n\n\n\n\nOne sample against a reference\nDoes the mean differ from a clinical target?\nOne-sample t-test\n\n\nTwo independent groups\nDo treatment and control means differ?\nIndependent t-test, often Welch’s\n\n\nThe same people measured twice\nDid the outcome change from baseline?\nPaired t-test on within-person differences\n\n\n\nA z-test assumes the population variance is known, which is uncommon in healthcare research. A t-test estimates variability from the sample; the t-distribution reflects the additional uncertainty, especially in small samples.\n\nA p-value does not describe the size of a group difference. Report the estimated difference, units, confidence interval, and clinical importance.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html#comparing-multiple-groups",
+    "href": "Week_3/index.html#comparing-multiple-groups",
+    "title": "03 · Comparing groups",
+    "section": "3.2 Comparing multiple groups",
+    "text": "3.2 Comparing multiple groups\nPerforming many pairwise t-tests inflates the probability of at least one Type I error. Analysis of variance (ANOVA) begins with one global test:\n\n(H_0): all population group means are equal;\n(H_1): at least one group mean differs.\n\nANOVA partitions total outcome variability into:\n\nbetween-group variation: how far group means lie from the overall mean;\nwithin-group variation: how far individuals lie from their group mean.\n\nThe F-ratio compares between-group with within-group mean squares. A large ratio suggests that group membership explains more variation than would be expected from the within-group noise alone.\nA statistically significant F-test says that not all means are equal. It does not identify which groups differ or by how much. Prespecified contrasts or multiplicity-controlled post-hoc procedures, such as Tukey’s HSD, are needed for those questions.\n\nANOVA assumptions\n\nIndependence comes from the study design, not a diagnostic test.\nHomogeneity of variance can be explored by group plots and tests such as Levene’s test.\nNormality applies to model residuals, not necessarily the raw outcome.\nInfluential observations and unequal group sizes require particular care.\n\nANOVA is often robust to modest departures, especially with balanced groups. Depending on the problem, alternatives include Welch’s ANOVA, transformation, or a suitable non-parametric method.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html#comparing-categorical-variables",
+    "href": "Week_3/index.html#comparing-categorical-variables",
+    "title": "03 · Comparing groups",
+    "section": "3.3 Comparing categorical variables",
+    "text": "3.3 Comparing categorical variables\nA chi-squared test of independence asks whether two categorical variables are associated. It compares observed cell counts with the counts expected if the variables were independent:\n[ E = ]\nThe chi-squared statistic accumulates the squared differences between observed and expected counts, scaled by the expected counts. The degrees of freedom for an (r)-by-(c) table are ((r-1)(c-1)).\nCheck that:\n\nthe input consists of counts rather than percentages;\ncategories are mutually exclusive;\nobservations are independent;\nexpected cell counts are sufficiently large for the approximation.\n\nIf expected counts are sparse, combining clinically defensible categories or using an exact method may be more appropriate. A chi-squared result indicates evidence of association, not its magnitude or causal meaning.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html#bringing-it-together",
+    "href": "Week_3/index.html#bringing-it-together",
+    "title": "03 · Comparing groups",
+    "section": "Bringing it together",
+    "text": "Bringing it together",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html#worked-reasoning-three-treatment-groups",
+    "href": "Week_3/index.html#worked-reasoning-three-treatment-groups",
+    "title": "03 · Comparing groups",
+    "section": "Worked reasoning: three treatment groups",
+    "text": "Worked reasoning: three treatment groups\nSuppose mean symptom scores differ across usual care, brief intervention, and intensive intervention. The ANOVA p-value is 0.012.\n\nDescribe first. Report each group’s sample size, centre, spread, and a plot. A global p-value cannot show whether one group is small or highly variable.\nInterpret the global test correctly. There is evidence that the population means are not all equal; it does not show that every pair differs.\nExamine planned comparisons. If the clinical question concerned each intervention versus usual care, those contrasts should drive interpretation. A Tukey procedure is useful for all pairwise comparisons but does not replace the original question.\nKeep multiplicity visible. Selecting the most favourable pair after viewing every result overstates certainty.\nReport magnitude. A precisely estimated one-point difference may still be unimportant if the clinically meaningful difference is five points.\n\n\nA useful reporting sentence\n“Mean [outcome] was [value] in [group A] and [value] in [group B]. The estimated difference was [value and unit] (95% CI [lower to upper]). This is [smaller/larger] than the clinically meaningful difference of [value]. The comparison assumes [key design and model assumptions].”",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_3/index.html#common-traps",
+    "href": "Week_3/index.html#common-traps",
+    "title": "03 · Comparing groups",
+    "section": "Common traps",
+    "text": "Common traps\n\nUsing an independent test for repeated measurements from the same patient.\nConcluding that groups are “the same” because p ≥ 0.05.\nPerforming repeated pairwise tests without controlling or acknowledging multiplicity.\nReading a significant ANOVA as evidence that every group differs.\nFeeding percentages rather than the underlying counts into a chi-squared test.\nAssuming association in a contingency table implies that group membership caused the outcome.\n\n\nCheck your understanding\n\nWhy does pairing often improve precision when the same patient is measured twice?\nWhat additional work is needed after a statistically significant global ANOVA?\nWhat should you consider when expected cell counts are very small?\n\n\n\nShow the answers\n\n\nEach person acts as their own comparison, removing some between-person variability.\nEstimate and interpret planned or multiplicity-controlled group contrasts.\nWhether categories can be combined defensibly or an exact/alternative method is needed.\n\n\n\nA reproducible comparison moves from research question → analysis dataset → visual and numerical description → appropriate comparison → assumptions → contextual interpretation.\n\nLab-book prompts\n\nAre the observations independent, paired, or clustered?\nWhat effect measure is easiest for a clinician or patient to understand?\nIf the global ANOVA test is positive, which comparisons were planned?\nCould imbalance, confounding, missingness, or multiplicity explain the result?\n\n\nNext connection: Topic 04 replaces a group label with a second measurement and asks how two variables move together—and why association is not causation.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "03 · Comparing groups"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html",
+    "href": "Week_1/index.html",
+    "title": "01 · Describing data",
+    "section": "",
+    "text": "The clinical question\nWho is represented in these data, what was measured, and what does a typical—or unusual—patient look like?",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html#variables-measures-of-centre-and-spread",
+    "href": "Week_1/index.html#variables-measures-of-centre-and-spread",
+    "title": "01 · Describing data",
+    "section": "1.1 Variables, measures of centre and spread",
+    "text": "1.1 Variables, measures of centre and spread\nThe type of variable determines which summaries are meaningful. A number might measure an amount, label a category, or encode an order; treating these as interchangeable produces misleading analysis.\n\n\n\n\n\n\n\n\n\nVariable type\nWhat it represents\nHealthcare example\nUseful first summary\n\n\n\n\nNominal\nUnordered categories\nBlood group\nCounts and proportions\n\n\nOrdinal\nOrdered categories\nDisease severity\nCounts, proportions, median category\n\n\nDiscrete\nCountable numerical values\nPrevious admissions\nMean or median and spread\n\n\nContinuous\nA measurement on a scale\nSystolic blood pressure\nMean/SD or median/IQR\n\n\n\n\nWhat is a typical value?\n\nThe mean uses every observation, but is pulled towards extreme values.\nThe median is the middle ordered observation and is more robust to skewness.\nThe mode is the most frequently occurring value and can also describe categorical data.\n\nCentre must be reported with spread. The standard deviation (SD) describes the typical distance of observations from the mean. The range uses the two most extreme values. The interquartile range (IQR) covers the middle 50% of ordered observations and is less affected by extremes.\n\n\n\n\n\n\nImportant\n\n\n\nFor a roughly symmetric distribution without influential extremes, the mean and SD often work well. For a skewed distribution or one containing extreme values, the median and IQR are usually more informative.\n\n\nThe sample SD divides the sum of squared deviations by (n-1). Estimating the mean from the same sample uses one degree of freedom; the correction prevents the sample variability from being systematically underestimated.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html#data-visualisation",
+    "href": "Week_1/index.html#data-visualisation",
+    "title": "01 · Describing data",
+    "section": "1.2 Data visualisation",
+    "text": "1.2 Data visualisation\nA summary statistic compresses information. A visualisation helps reveal where the data are concentrated, how they vary, and whether important subgroups or unusual observations are hidden.\n\n\n\n\n\n\n\n\nQuestion\nUseful display\nWhat to inspect\n\n\n\n\nHow common is each category?\nFrequency table or bar chart\nCounts, proportions, rare categories\n\n\nHow is one continuous variable distributed?\nHistogram\nShape, centre, spread, gaps, extremes\n\n\nHow does a continuous outcome differ by group?\nBoxplot\nMedian, IQR, overlap, possible outliers\n\n\nDoes the full shape differ by group?\nViolin plot\nDensity, asymmetry, multiple peaks\n\n\n\nHistogram bin widths affect what is visible, so they should be chosen deliberately. Boxplots make median and IQR comparisons compact, but hide some distributional detail. Violin plots reveal shape, but exact descriptive summaries should normally accompany them.\n\nDescribe before judging: an unusual observation may be a data error, a genuinely unusual patient, or a clinically important subgroup. Investigate it before removing it or calling it “abnormal”.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html#distributional-shapes",
+    "href": "Week_1/index.html#distributional-shapes",
+    "title": "01 · Describing data",
+    "section": "1.3 Distributional shapes",
+    "text": "1.3 Distributional shapes\nA normal distribution is symmetric and unimodal, with its mean, median, and mode at the same point. It is described by its mean and SD. If a distribution is approximately normal, about 68%, 95%, and 99.7% of values lie within one, two, and three SDs of the mean.\nReal clinical data do not have to be normal. Distributions may be:\n\nright- or left-skewed;\nmultimodal because different patient groups have been combined;\ntruncated by eligibility criteria or measurement limits;\naffected by selection, missingness, or measurement error.\n\nThe normal distribution remains important because many inferential methods concern the distribution of an estimate or of model residuals—not necessarily the raw clinical variable itself.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html#bringing-it-together",
+    "href": "Week_1/index.html#bringing-it-together",
+    "title": "01 · Describing data",
+    "section": "Bringing it together",
+    "text": "Bringing it together",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html#worked-reasoning-describing-pulse-measurements",
+    "href": "Week_1/index.html#worked-reasoning-describing-pulse-measurements",
+    "title": "01 · Describing data",
+    "section": "Worked reasoning: describing pulse measurements",
+    "text": "Worked reasoning: describing pulse measurements\nSuppose pulse was recorded for 500 adults attending an outpatient clinic. The mean is 78 beats per minute, the median is 73, the SD is 22, and the IQR is 64–84. A histogram shows a long right tail and a small cluster of very high values.\n\nName the variable and unit. Pulse is a continuous measurement in beats per minute.\nMatch the summary to the shape. The gap between mean and median and the long right tail suggest that the median and IQR describe a typical patient more honestly than the mean and SD alone.\nInvestigate before explaining. High values might reflect acute illness, recent exertion, medication, measurement error, or a different clinical subgroup.\nRetain clinical context. These are clinic attendees, not a random sample of all adults. Their distribution should not automatically become a population reference range.\n\n\nA useful reporting sentence\n“Among [population], [variable and unit] had a median of [value] and an IQR of [lower–upper]. The distribution was [shape], with [important feature]. [Missing or unusual values] were handled by [decision and rationale].”",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "Week_1/index.html#common-traps",
+    "href": "Week_1/index.html#common-traps",
+    "title": "01 · Describing data",
+    "section": "Common traps",
+    "text": "Common traps\n\nReporting the mean because the variable is numerical, without inspecting its distribution.\nTreating an outlier rule as permission to delete a clinically unusual patient.\nUsing a bar chart for a continuous measurement or joining histogram bars as if they were categories.\nInterpreting “common in this dataset” as “normal” or “healthy”.\nReporting many statistics without identifying which answer the clinical question.\n\n\nCheck your understanding\n\nWhy might the median remain stable when one extreme value is added but the mean changes markedly?\nWhat information does an IQR retain that a median alone does not?\nWhat are three possible explanations for two peaks in a distribution?\n\n\n\nShow the answers\n\n\nThe median depends primarily on order, while the mean uses the magnitude of every observation.\nIt describes the spread of the middle half of observations.\nMixed populations, different measurement processes or settings, or a genuine multimodal biological process.\n\n\n\n\nGood descriptive reporting: identify the population, define the variable and units, report a compatible pair of centre and spread, describe the distributional shape, and explain any important missing or unusual values.\n\n\nLab-book prompts\n\nWhich variable type is each field in your dataset?\nWhich summary is most honest for the observed shape, and why?\nWhat does the visualisation reveal that the summary statistic does not?\nCould the apparent shape reflect mixed subgroups or the way patients entered the dataset?\n\n\nNext connection: Topic 02 moves from describing one observed sample to asking what that sample can tell us about a wider population.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "01 · Describing data"
+    ]
+  },
+  {
+    "objectID": "course-guide.html",
+    "href": "course-guide.html",
+    "title": "Course guide",
+    "section": "",
+    "text": "This notebook brings together the readings, videos and exercises for Data Science in Health and Social Care (HEIN110392026-7SV1FLEX).\n\n\n\n\n\n\n\n\nWhen\nYour purpose\nUseful action\n\n\n\n\nBefore teaching\nOrient yourself to the question and vocabulary\nRead the topic banner, outcomes, and “at a glance” section\n\n\nDuring the week\nConnect theory and the code-along\nAnnotate the worked reasoning and reporting template\n\n\nAfter teaching\nConsolidate and practise retrieval\nUse the discussion boards to ask any questions\n\n\nDuring assessment\nCheck principles and reporting structure\nUse the resources available, then write in your own words for your own analysis",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "course-guide.html#how-to-use-this-site",
+    "href": "course-guide.html#how-to-use-this-site",
+    "title": "Course guide",
+    "section": "",
+    "text": "This notebook brings together the readings, videos and exercises for Data Science in Health and Social Care (HEIN110392026-7SV1FLEX).\n\n\n\n\n\n\n\n\nWhen\nYour purpose\nUseful action\n\n\n\n\nBefore teaching\nOrient yourself to the question and vocabulary\nRead the topic banner, outcomes, and “at a glance” section\n\n\nDuring the week\nConnect theory and the code-along\nAnnotate the worked reasoning and reporting template\n\n\nAfter teaching\nConsolidate and practise retrieval\nUse the discussion boards to ask any questions\n\n\nDuring assessment\nCheck principles and reporting structure\nUse the resources available, then write in your own words for your own analysis",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "course-guide.html#a-note-taking-pattern-that-works",
+    "href": "course-guide.html#a-note-taking-pattern-that-works",
+    "title": "Course guide",
+    "section": "A note-taking pattern that works",
+    "text": "A note-taking pattern that works\nOn each topic page, keep four questions in view:\n\nQuestion: What uncertainty are we trying to reduce?\nMethod: What does the method calculate, compare, or assume?\nInterpretation: What can we say in plain language?\nLimits: What would make that interpretation misleading?\n\n\n\n\n\n\n\nTipDo not collect numbers without meaning\n\n\n\nEvery result in your worksheets should have a sentence beside it explaining the population, variables, comparison, outcome, uncertainty, and the decision it could inform.",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "course-guide.html#the-introduction-to-statistics-for-health-and-social-care-reasoning-loop",
+    "href": "course-guide.html#the-introduction-to-statistics-for-health-and-social-care-reasoning-loop",
+    "title": "Course guide",
+    "section": "The Introduction to Statistics for Health and Social Care reasoning loop",
+    "text": "The Introduction to Statistics for Health and Social Care reasoning loop\n\nQuestion → Data → Description → Method → Estimate → Uncertainty → Assumptions → Meaning → Documentation\n\nThe loop is deliberately longer than “choose a test and read the p-value”. An implausible result can reveal a coding problem; a violated assumption can change the model; and a change in the research aim can change the target quantity.",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "course-guide.html#how-to-read-statistical-output",
+    "href": "course-guide.html#how-to-read-statistical-output",
+    "title": "Course guide",
+    "section": "How to read statistical output",
+    "text": "How to read statistical output\n\nConfirm the analysed population and number of observations.\nCheck the outcome, exposure, groups, reference categories, units, and time horizon.\nFind the estimate or prediction—not only the test statistic.\nRead the confidence interval or other measure of uncertainty.\nCheck assumptions, diagnostics, missing-data handling, and sensitivity analyses.\nTranslate the result into one plain-language sentence.\nState what the analysis cannot establish.",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "course-guide.html#course-arrangements",
+    "href": "course-guide.html#course-arrangements",
+    "title": "Course guide",
+    "section": "Course arrangements",
+    "text": "Course arrangements\nConsult the course area on Learn for current timetables, course and assessment information available on the handbooks, and announcements.",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "course-guide.html#using-generative-ai",
+    "href": "course-guide.html#using-generative-ai",
+    "title": "Course guide",
+    "section": "Using generative AI",
+    "text": "Using generative AI\nRead the Gen AI guidance for advice on supporting your learning.",
+    "crumbs": [
+      "Home",
+      "How to use this site"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Introduction to Statistics in Health and Social Care",
+    "section": "",
+    "text": "HEIN110392026-7SV1FLEX · A living course notebook\n\n\n\nBuild the habits to analyse health data, choose models thoughtfully, and recognise when statistical practice makes evidence less trustworthy.\n\nStart with Week 1 Use the course notebook Explore all weeks\nEdinburgh Medical School · College of Medicine and Veterinary Medicine",
+    "crumbs": [
+      "Home",
+      "Course home"
+    ]
+  },
+  {
+    "objectID": "index.html#five-weeks-one-connected-analysis",
+    "href": "index.html#five-weeks-one-connected-analysis",
+    "title": "Introduction to Statistics in Health and Social Care",
+    "section": "Five weeks, one connected analysis",
+    "text": "Five weeks, one connected analysis\nStatistics is the collection, analysis, interpretation, and presentation of data. It is an essential tool for data scientists working in health and social care.\nThis course provides an introduction to statistics for data scientists in the health and social care sector. It takes an applied approach, analysing real-world data drawn from health, social, and care services using the statistical software R.\nNo prior experience of statistics is required. However, familiarity with basic mathematical concepts is assumed, including the mean, median, variance, exponents, logarithms, and summations. Students are also expected to have some awareness of R programming and R Markdown, though not of specific packages or functions.\nThe course begins by introducing core statistical ideas, including populations and samples. It then covers data measurement and presentation, descriptive statistics, probability distributions, and statistical inference. A range of statistical tests is introduced to support the comparison of groups and the testing of hypotheses.\nLater in the course, we explore correlation and causation, focusing on the important distinction between the two. Finally, the course concludes with an introduction to linear regression and its natural extensions, including logistic and multivariate regression, which you may encounter in future courses.",
+    "crumbs": [
+      "Home",
+      "Course home"
+    ]
+  },
+  {
+    "objectID": "index.html#your-five-week-pathway",
+    "href": "index.html#your-five-week-pathway",
+    "title": "Introduction to Statistics in Health and Social Care",
+    "section": "Your five-week pathway",
+    "text": "Your five-week pathway\nFrom descriptive statistics to linear and logistic regressions.",
+    "crumbs": [
+      "Home",
+      "Course home"
+    ]
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "",
+    "text": "Use these tables to orient your reasoning, then return to the relevant topic page for explanation, assumptions, and worked clinical examples. Practical R guidance is kept together in the R Toolkit.",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#choose-a-descriptive-summary",
+    "href": "resources.html#choose-a-descriptive-summary",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Choose a descriptive summary",
+    "text": "Choose a descriptive summary\n\n\n\n\n\n\n\n\n\nData pattern\nCentre\nSpread\nFirst visualisation\n\n\n\n\nApproximately symmetric continuous data\nMean\nSD\nHistogram\n\n\nSkewed or extreme continuous data\nMedian\nIQR\nHistogram and boxplot\n\n\nNominal category\nCount and proportion\nNot applicable\nBar chart\n\n\nOrdered category\nCount/proportion; sometimes median category\nCategory range or proportions\nOrdered bar chart\n\n\n\nOpen Topic 01: Describing data",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#interpret-an-estimate-and-confidence-interval",
+    "href": "resources.html#interpret-an-estimate-and-confidence-interval",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Interpret an estimate and confidence interval",
+    "text": "Interpret an estimate and confidence interval\nAsk in order:\n\nWhat is being estimated, in which population and units?\nWhat is the point estimate?\nWhich effects are compatible with the interval?\nDoes the interval cross the null value?\nDoes it cross a threshold of clinical importance?\nCould bias or violated assumptions matter more than sampling uncertainty?\n\nOpen Topic 02: Signal vs the noise",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#choose-a-starting-comparison",
+    "href": "resources.html#choose-a-starting-comparison",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Choose a starting comparison",
+    "text": "Choose a starting comparison\n\n\n\n\n\n\n\n\nOutcome\nDesign\nStarting method\n\n\n\n\nContinuous\nOne sample versus reference\nOne-sample t-test\n\n\nContinuous\nTwo independent groups\nIndependent/Welch t-test\n\n\nContinuous\nSame people twice\nPaired t-test\n\n\nContinuous\nMore than two independent groups\nANOVA or Welch’s ANOVA\n\n\nCategorical\nAssociation between two variables\nContingency table and chi-squared/exact method\n\n\n\nThis table is a starting point, not an automatic test selector. Distribution, clustering, estimand, assumptions, and design may require another method.\nOpen Topic 03: Comparing groups",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#keep-association-and-causation-separate",
+    "href": "resources.html#keep-association-and-causation-separate",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Keep association and causation separate",
+    "text": "Keep association and causation separate\n\n\n\n\n\n\n\n\nStructure\nDiagram\nAdjustment implication\n\n\n\n\nConfounding\nX ← C → Y\nOften adjust for C to block the backdoor path\n\n\nMediation\nX → M → Y\nAdjusting for M removes part of the total effect\n\n\nCollider\nX → S ← Y\nConditioning on S can create bias\n\n\n\nOpen Topic 04: Correlation and causation",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#translate-risk-measures",
+    "href": "resources.html#translate-risk-measures",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Translate risk measures",
+    "text": "Translate risk measures\n\n\n\n\n\n\n\n\n\nMeasure\nCalculation\nNull\nPlain-language focus\n\n\n\n\nRisk difference\nRisk A − Risk B\n0\nAdditional events per fixed number\n\n\nRelative risk\nRisk A ÷ Risk B\n1\nProportional risk\n\n\nOdds ratio\nOdds A ÷ Odds B\n1\nRelative odds, not relative risk\n\n\nNNT\n1 ÷ absolute risk reduction\n—\nPatients treated per additional benefit\n\n\n\nOpen Topic 05: Measuring risk",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#read-a-regression-model",
+    "href": "resources.html#read-a-regression-model",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Read a regression model",
+    "text": "Read a regression model\n\nIdentify the outcome and model family.\nCheck units and reference categories.\nFind the main coefficient and confidence interval.\nConfirm the scale: outcome units, log-odds, or odds ratio.\nAsk why each adjustment variable was included.\nInspect diagnostics and missing-data handling.\nState the remaining sources of bias.\n\nOpen Topic 06: Regression for fair comparison",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#evaluate-a-prediction-model",
+    "href": "resources.html#evaluate-a-prediction-model",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Evaluate a prediction model",
+    "text": "Evaluate a prediction model\n\n\n\n\n\n\n\nQuestion\nUseful evidence\n\n\n\n\nWho is ranked higher risk?\nDiscrimination/AUC\n\n\nAre the probabilities numerically trustworthy?\nCalibration\n\n\nWhat happens at a chosen threshold?\nSensitivity, specificity, predictive values\n\n\nDoes performance survive new settings?\nExternal validation\n\n\nDoes using it improve care?\nClinical utility and impact evaluation\n\n\n\nOpen Topic 07: Estimation vs prediction",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#move-from-evidence-to-a-decision",
+    "href": "resources.html#move-from-evidence-to-a-decision",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Move from evidence to a decision",
+    "text": "Move from evidence to a decision\nUse BRAN to make options visible: benefits, risks, alternatives, and nothing new/current care. Then ask whether plausible uncertainty crosses the decision threshold, how the patient values the consequences, and whether further information could change the action.\nOpen Topic 08: Clinical decision making",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#a-complete-interpretation-checklist",
+    "href": "resources.html#a-complete-interpretation-checklist",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "A complete interpretation checklist",
+    "text": "A complete interpretation checklist\n\nPopulation and setting\nExposure, intervention, and comparator\nOutcome and time horizon\nEffect estimate or prediction\nUncertainty\nAssumptions and missing data\nBias and alternative explanations\nClinical importance\nApplicability to the patient\nDecision that might change\nReproducible record of the analysis",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#put-the-reference-into-practice",
+    "href": "resources.html#put-the-reference-into-practice",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Put the reference into practice",
+    "text": "Put the reference into practice\nFor code-reading, data preparation, visualisation, analysis, debugging, and reproducibility, move to the R Toolkit. If you are preparing the Semester 1 assessment, start with the analysis pathway and complete your own work in Noteable.",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "resources.html#topic-materials-in-the-repository",
+    "href": "resources.html#topic-materials-in-the-repository",
+    "title": "Introduction to Statistics in Health and Social Care quick-reference library",
+    "section": "Topic materials in the repository",
+    "text": "Topic materials in the repository\nEach Semester 1 topic folder contains some or all of the following:\n\nthe _NORECORDING theory deck;\na case-study summary;\na data dictionary and synthetic dataset;\nthe data-generation script;\ncode-along and model-solution files;\nthe detailed topic playbook page.\n\nRecordings remain in the teaching environment rather than the public GitHub repository.",
+    "crumbs": [
+      "Home",
+      "Resources"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html",
+    "href": "Week_2/index.html",
+    "title": "02 · Signal vs the noise",
+    "section": "",
+    "text": "The clinical question\nIs the pattern we observed likely to reflect a population effect, or could sampling variability reasonably explain it?",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html#from-samples-to-populations",
+    "href": "Week_2/index.html#from-samples-to-populations",
+    "title": "02 · Signal vs the noise",
+    "section": "2.1 From samples to populations",
+    "text": "2.1 From samples to populations\nDescriptive statistics tell us about the observations collected. Inferential statistics use a sample to learn about a wider target population. A sample mean, risk, or association is an estimate; the corresponding unknown population value is a parameter.\nRepeated samples from the same population will not produce identical estimates. This sampling variability is the “noise” through which we try to detect a genuine pattern or “signal”. Representativeness depends on more than the number of observations: selection, missing data, measurement quality, and the match between the sample and target population all matter.\n\n\n\n\n\n\nWarning\n\n\n\nA large sample can estimate the wrong target very precisely. Statistical precision does not repair biased sampling or poor measurement.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html#deciding-whether-an-effect-is-real",
+    "href": "Week_2/index.html#deciding-whether-an-effect-is-real",
+    "title": "02 · Signal vs the noise",
+    "section": "2.2 Deciding whether an effect is real",
+    "text": "2.2 Deciding whether an effect is real\nA simplified inference workflow is:\n\nState the research question and hypotheses.\nSelect an analysis and significance level before seeing the result.\nCalculate an estimate, test statistic, p-value, and confidence interval.\nCheck assumptions and data quality.\nInterpret the magnitude, uncertainty, and clinical context.\n\nThe null hypothesis, (H_0), usually represents no difference or association. The alternative, (H_1), represents the comparison of interest. The goal is not to prove (H_1), but to examine how compatible the observed data are with (H_0), given the test assumptions.\n\nInterpreting a p-value\nA p-value asks: if the null model and its assumptions were true, how surprising would data at least this incompatible with that model be?\nIt is not:\n\nthe probability that the null hypothesis is true;\nthe probability that the result happened “by chance”;\nthe size or clinical importance of an effect;\nproof that the study is unbiased.\n\nA conventional threshold such as 0.05 is a decision convention, not a boundary between truth and falsehood. Repeating analyses, changing hypotheses, or selecting thresholds after seeing the data increases the risk of misleading conclusions.\n\n\nConfidence intervals\nA confidence interval shows a range of effect sizes compatible with the data and model. Its location helps assess direction, its width communicates precision, and its relationship to the null value connects estimation to testing.\nIn repeated sampling, 95% of intervals generated by a valid 95% interval procedure would contain the true parameter. It is not correct, under the usual frequentist interpretation, to say that there is a 95% probability that this particular interval contains the fixed true value.\n\nState the estimated effect and confidence interval first. Use the p-value as supporting evidence, never as a binary label for truth.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html#can-we-trust-our-conclusions",
+    "href": "Week_2/index.html#can-we-trust-our-conclusions",
+    "title": "02 · Signal vs the noise",
+    "section": "2.3 Can we trust our conclusions?",
+    "text": "2.3 Can we trust our conclusions?\nStatistical decisions can be wrong:\n\n\n\n\n\n\n\n\nReality\nStatistical conclusion\nConsequence\n\n\n\n\nNo population effect\nDeclare an effect\nType I error / false positive conclusion\n\n\nA population effect exists\nMiss the effect\nType II error / false negative conclusion\n\n\n\nThe relative importance of these errors depends on the clinical question. Power is the probability of detecting a prespecified effect when it exists, under the study assumptions. Power generally increases with a larger sample, larger true effect, lower variability, and efficient design.\n\nAssumptions are part of the result\nCommon assumptions include independence, an appropriate distributional model, and—depending on the method—similar variances. The central limit theorem explains why the sampling distribution of a sample mean can become approximately normal as the sample grows, even if the original observations are not normal. “At least 30” is not a universal guarantee.\nAssess assumptions by combining:\n\nthe study design and how observations were collected;\nplots such as histograms and Q–Q plots;\ntests such as Shapiro–Wilk where useful;\nsubject knowledge and sensitivity analyses.\n\nWith a large sample, a normality test may flag a trivial departure; with a small sample, it may miss an important one. No single diagnostic should replace judgement.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html#bringing-it-together",
+    "href": "Week_2/index.html#bringing-it-together",
+    "title": "02 · Signal vs the noise",
+    "section": "Bringing it together",
+    "text": "Bringing it together",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html#worked-reasoning-a-trial-result-near-0.05",
+    "href": "Week_2/index.html#worked-reasoning-a-trial-result-near-0.05",
+    "title": "02 · Signal vs the noise",
+    "section": "Worked reasoning: a trial result near 0.05",
+    "text": "Worked reasoning: a trial result near 0.05\nA small trial estimates that a treatment shortens recovery by 1.8 days compared with usual care, with a 95% confidence interval from 0.1 to 3.5 days and a p-value of 0.041.\n\nStart with the estimate. The sample suggests an average reduction of 1.8 days.\nRead the interval. Effects compatible with the data range from a very small to a more substantial reduction. The estimate is imprecise even though the interval narrowly excludes zero.\nUse the p-value narrowly. If there were no population mean difference and the assumptions held, data at least this incompatible with that model would occur about 4.1% of the time.\nDo not manufacture a verdict. A result of p = 0.049 would not be meaningfully different from p = 0.051.\nReturn to the clinical question. Whether 1.8 days matters depends on the illness, treatment harms, costs, and patient priorities.\n\n\nA useful reporting sentence\n“The estimated [effect] was [value and unit] (95% CI [lower to upper]). The interval is compatible with [clinical range of effects]. The p-value of [value] provides [degree] evidence against the null model, assuming [key assumptions], but does not establish clinical importance or absence of bias.”",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_2/index.html#common-traps",
+    "href": "Week_2/index.html#common-traps",
+    "title": "02 · Signal vs the noise",
+    "section": "Common traps",
+    "text": "Common traps\n\nSaying “there is no effect” when a study is imprecise and fails to reject the null.\nTreating p &lt; 0.05 as proof and p ≥ 0.05 as evidence of equivalence.\nInterpreting a confidence interval as the range containing 95% of individual patient outcomes.\nAssuming more observations always remove bias.\nChecking many outcomes or subgroups and reporting only the smallest p-value.\n\n\nCheck your understanding\n\nCan a result be statistically significant but clinically unimportant?\nCan a confidence interval include both an important benefit and no important benefit?\nWhy can a very large sample make a tiny effect statistically persuasive?\n\n\n\nShow the answers\n\n\nYes. Statistical compatibility does not determine whether the magnitude matters.\nYes. That is a sign of decision-relevant imprecision.\nStandard errors generally shrink as sample size grows, so even small departures from the null can produce small p-values.\n\n\n\n\nA defensible inference states: the target population, estimate and interval, what hypothesis was tested, which assumptions matter, and whether bias or imprecision could alter the clinical conclusion.\n\n\nLab-book prompts\n\nWhat is the target population and how was the sample obtained?\nWhat does the interval say about effect size and precision?\nWhat would a Type I or Type II error mean clinically here?\nWhich assumption is most vulnerable, and what evidence informs that judgement?\n\n\nNext connection: Topic 03 applies these inferential ideas to differences between two or more clinically relevant groups.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "02 · Signal vs the noise"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html",
+    "href": "Week_4/index.html",
+    "title": "04 · Correlation and/or causation?",
+    "section": "",
+    "text": "The clinical question\nDo two measurements vary together—and what additional evidence would be needed to say one changes the other?",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html#scatterplots-and-visualisation",
+    "href": "Week_4/index.html#scatterplots-and-visualisation",
+    "title": "04 · Correlation and/or causation?",
+    "section": "4.1 Scatterplots and visualisation",
+    "text": "4.1 Scatterplots and visualisation\nAn association describes how two variables change in relation to one another. It does not, by itself, imply that changing one would change the other.\nEach point in a scatterplot represents one observation with values on both axes. Before calculating a coefficient, inspect:\n\ndirection: positive, negative, or absent;\nform: linear, curved, thresholded, or clustered;\nstrength: tightly or diffusely arranged;\nunusual observations: points that may be influential or incorrectly recorded;\nsubgroups: patterns that differ across clinically meaningful populations.\n\nA coefficient can conceal non-linearity, limited ranges, heteroscedasticity, and mixtures of populations. The graph and numerical summary answer complementary questions.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html#correlation-testing",
+    "href": "Week_4/index.html#correlation-testing",
+    "title": "04 · Correlation and/or causation?",
+    "section": "4.2 Correlation testing",
+    "text": "4.2 Correlation testing\nThe Pearson correlation coefficient, (r), summarises the direction and strength of a linear association between two continuous variables. It ranges from -1 to +1. A value near zero indicates little linear association, but does not rule out a strong curved relationship.\nSpearman’s rank correlation is useful for a monotonic relationship when a linear model or Pearson assumptions are not appropriate. The selected measure should follow the shape and scale of the data, not merely which produces the preferred p-value.\nA correlation analysis has two components:\n\nestimation: how large and in which direction is the sample association?\ntesting: how compatible are the data with a population correlation of zero?\n\nLarge samples can make very small correlations statistically significant; small samples may estimate potentially important associations imprecisely. Interpret the coefficient and interval alongside the p-value and context.\n\nSafe wording: “Higher exposure was associated with higher outcome in this sample.” A causal sentence requires a defensible design, temporality, assumptions, and reasoning about competing explanations.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html#thinking-causally",
+    "href": "Week_4/index.html#thinking-causally",
+    "title": "04 · Correlation and/or causation?",
+    "section": "4.3 Thinking causally",
+    "text": "4.3 Thinking causally\nDirected acyclic graphs (DAGs) make proposed causal relationships explicit. Nodes represent variables and arrows represent hypothesised causal effects.\n\nThree important structures\n\nConfounder: (X C Y). A common cause can create or distort the observed association between exposure and outcome.\nMediator: (X M Y). The mediator transmits part of the exposure’s effect; adjusting for it changes the causal question.\nCollider: (X S Y). Conditioning on their shared consequence can create a spurious association.\n\nVariable selection therefore requires subject knowledge. A variable is not automatically a confounder simply because it is associated with both exposure and outcome in the observed data.\nOther reasons an association may mislead include:\n\nnon-linear relationships that a linear coefficient misses;\nSimpson’s paradox, where pooled and subgroup patterns differ or reverse;\nselection into the analysed sample;\nshared temporal trends;\nchance correlations when many variables are explored;\nreverse causation or unclear temporal ordering.\n\nEvidence supporting a causal claim may come from randomisation, natural experiments, clear temporality, appropriate adjustment, consistency, negative controls, sensitivity analyses, and biological knowledge. No single checklist item proves causation.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html#bringing-it-together",
+    "href": "Week_4/index.html#bringing-it-together",
+    "title": "04 · Correlation and/or causation?",
+    "section": "Bringing it together",
+    "text": "Bringing it together",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html#worked-reasoning-exercise-and-depression",
+    "href": "Week_4/index.html#worked-reasoning-exercise-and-depression",
+    "title": "04 · Correlation and/or causation?",
+    "section": "Worked reasoning: exercise and depression",
+    "text": "Worked reasoning: exercise and depression\nAn observational study finds that people reporting more weekly exercise have lower depression scores, with Pearson r = −0.32.\n\nDescribe the association. The sample shows a modest negative linear relationship: higher exercise is associated with lower depression scores.\nInspect the plot. Look for a curved pattern, floor or ceiling effects, influential observations, and distinct patient subgroups.\nAsk about direction. Exercise might affect mood, but depression may also reduce a person’s ability or motivation to exercise.\nIdentify common causes. Physical health, socioeconomic circumstances, social support, and access to safe spaces could influence both.\nAvoid automatic adjustment. Adjusting for a mediator such as improved sleep would estimate a different effect; conditioning on study participation could introduce collider bias.\nState what would strengthen the claim. Longitudinal measurement, a credible intervention, negative controls, and sensitivity analyses would add information.\n\n\nA useful reporting sentence\n“In [population], [exposure] was [positively/negatively] associated with [outcome] (r = [value], 95% CI [interval]). The relationship was [shape/strength] on visual inspection. This observational association does not establish causation because [key alternative explanations].”",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  },
+  {
+    "objectID": "Week_4/index.html#common-traps",
+    "href": "Week_4/index.html#common-traps",
+    "title": "04 · Correlation and/or causation?",
+    "section": "Common traps",
+    "text": "Common traps\n\nDescribing r = 0 as “no relationship” without checking for non-linearity.\nInferring a large clinical effect from a small p-value in a very large sample.\nTreating every third variable as a confounder based only on observed associations.\nAdjusting for a mediator or collider without recognising that the target question changes.\nHiding subgroup differences with one pooled coefficient.\nAdding a fitted line to a plot and describing it as a causal effect.\n\n\nCheck your understanding\n\nWhy can a U-shaped relationship have Pearson r near zero?\nWhat distinguishes a confounder from a mediator?\nWhy can restricting analysis to hospitalised patients create an association absent in the wider population?\n\n\n\nShow the answers\n\n\nPositive and negative linear tendencies across the curve can cancel.\nA confounder is a common cause of exposure and outcome; a mediator lies on the causal pathway from exposure to outcome.\nHospitalisation may be a shared consequence—a collider—of two otherwise independent causes.\n\n\n\n\nLab-book prompts\n\nWhat does the scatterplot show that the coefficient hides?\nWhat causal structure do you believe generated the data?\nWhich variable is a confounder, mediator, or collider under that structure?\nWhat study design or sensitivity analysis would make the causal claim more credible?\n\n\nNext connection: Topic 05 focuses on binary clinical events and turns associations into absolute and relative measures of risk.",
+    "crumbs": [
+      "Home",
+      "Introduction to Statistics in Health and Social Care",
+      "04 · Correlation and causation"
+    ]
+  }
+]
