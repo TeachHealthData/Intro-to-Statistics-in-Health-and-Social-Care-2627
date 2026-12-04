@@ -1,73 +1,55 @@
 ---
-title: "How to use this course notebook"
-description: "The structure, learning outcomes, and a practical weekly workflow."
-editor: 
-  markdown: 
-    wrap: sentence
+title: "Course guide"
 ---
 
-#### **Course Outline**
+## How to use this site
 
-Welcome to the **living Introduction to Statistics in Health and Social Care playbook**.
-This playbook is designed to interlace with the content on the Learn pages and follow the same weekly structure (chapters) and topics within weeks (sections).
+This notebook brings together the readings, videos and exercises for Data Science in Health and Social Care (HEIN110392026-7SV1FLEX).
 
-This course serves not only as an introduction to the statistical theory side, but importantly how to implement this in a data-science context.
-To that extent, you should ensure you are ready to implement all concepts in R.
-Throughout, you will find model code (grey boxes), such as the block below.
-The below ensures you have all the relevant packages for this course installed and it is recommended that you run it to avoid later issues.
+| When | Your purpose | Useful action |
+|---|---|---|
+| Before teaching | Orient yourself to the question and vocabulary | Read the topic banner, outcomes, and “at a glance” section |
+| During the week | Connect theory and the code-along| Annotate the worked reasoning and reporting template |
+| After teaching | Consolidate and practise retrieval | Use the discussion boards to ask any questions |
+| During assessment | Check principles and reporting structure | Use the resources available, then write in your own words for your own analysis |
 
-```{r}
-# Install the tidyverse package, which includes dplyr, ggplot2, and other useful packages
-install.packages("tidyverse")
+## A note-taking pattern that works
 
-# Load the tidyverse package
-library(tidyverse)
-```
+On each topic page, keep four questions in view:
 
-The ‘tidyverse‘ package is a collection of R packages that includes:
+- **Question:** What uncertainty are we trying to reduce?
+- **Method:** What does the method calculate, compare, or assume?
+- **Interpretation:** What can we say in plain language?
+- **Limits:** What would make that interpretation misleading?
 
--   dplyr: For data manipulation.
--   ggplot2: For data visualisation.
--   readr: For reading data.
--   purrr: For functional programming.
--   tibble: For creating tidy data frames.
--   stringr: For string manipulation.
--   forcats: For working with factors.
+::: {.callout-tip}
+## Do not collect numbers without meaning
 
-Throughout you will also see boxes which are in yellow.
-Similarly these are also R code, except they follow content which is analogous to that presented in weekly slides, or in the self-guided lab or code-along.
-This to help you see how the content all pieces together.
-An example of a yellow code block is presented below:
-
-::: analogous code
-<details>
-
-```{r}
-# Calculating Z-scores for the "pain_score" variable in the licorice_gargle dataset
-
-licorice_gargle <- licorice_gargle %>%
-mutate(z_score_pain = (pain_score - mean(pain_score, na.rm = TRUE)) /
-sd(pain_score, na.rm = TRUE))
-
-# Print the updated data with Z-scores
-print(licorice_gargle)
-```
-
-</details>
+Every result in your worksheets should have a sentence beside it explaining the population, variables, comparison, outcome, uncertainty, and the decision it could inform.
 :::
 
-## Course learning outcomes
+## The Introduction to Statistics for Health and Social  Care reasoning loop
 
-On successful completion of this course, you should be able to:
+::: {.reasoning-loop}
+**Question → Data → Description → Method → Estimate → Uncertainty → Assumptions → Meaning → Documentation**
+:::
 
-1.Demonstrate a critical understanding of the fundamental concepts of statistics.
-2.Apply basic statistical techniques using the statistical software R to solve simple problems from health, social and care settings.
-3.Analyse and interpret data from health and social care, using appropriate statistical tests 4.Demonstrate the ability to effectively communicate basic statistical techniques with peers and a wide range of audiences within the health and social care sector.
+The loop is deliberately longer than “choose a test and read the p-value”. An implausible result can reveal a coding problem; a violated assumption can change the model; and a change in the research aim can change the target quantity.
+
+## How to read statistical output
+
+1. Confirm the analysed population and number of observations.
+2. Check the outcome, exposure, groups, reference categories, units, and time horizon.
+3. Find the estimate or prediction—not only the test statistic.
+4. Read the confidence interval or other measure of uncertainty.
+5. Check assumptions, diagnostics, missing-data handling, and sensitivity analyses.
+6. Translate the result into one plain-language sentence.
+7. State what the analysis cannot establish.
 
 ## Course arrangements
 
-Consult the course area on Learn for current timetables, assessment information and announcements.
+Consult the course area on Learn for current timetables, course and assessment information available on the handbooks, and announcements.
 
 ## Using generative AI
 
-Read the Gen AI guidance for advice on supporting your learning.
+Read the [Gen AI guidance](course-information/gen-ai-guidance.qmd) for advice on supporting your learning.
