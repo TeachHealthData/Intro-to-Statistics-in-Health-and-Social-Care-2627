@@ -1,74 +1,51 @@
 ---
 title: "Introduction to Statistics in Health and Social Care"
-page-layout: full
+sidebar: false
 toc: false
+page-layout: full
 ---
 
-::: {.hero}
-<div class="eyebrow">Introduction to Statistics in Health and Social Care · A living course playbook</div>
-
-# Evidence you can use.
-
-
-<div class="hero-actions">
-  <a href="Week_1/index.html">Start with Week 1</a>
-  <a class="secondary" href="course-guide.html">Use the course guide</a>
-  <a class="secondary" href="resources.html">Explore all weeks</a>
-</div>
+::: hero
+::: eyebrow
+HEIN110392026-7SV1FLEX · A living course notebook
 :::
 
-::: {.course-heading}
-## Course content
+# Make sense of health data.
+
+Build the habits to analyse health data, choose models thoughtfully, and recognise when statistical practice makes evidence less trustworthy.
+
+::: hero-actions
+<a href="week-1/index.html">Start with Week 1</a> <a class="secondary" href="course-guide.html">Use the course notebook</a> <a class="secondary" href="weeks.html">Explore all weeks</a>
+:::
 :::
 
-<div class="topic-grid">
-<a class="topic-card" href="Week_1/index.html"><span class="number">Week 01</span><span class="topic-title">Describing data</span><span class="topic-description">Variables, summaries, visualisation, distributions, and the foundations of R.</span></a>
-<a class="topic-card" href="Week_2/index.html"><span class="number">Week 02</span><span class="topic-title">Signal vs the noise</span><span class="topic-description">Samples, uncertainty, p-values, confidence intervals, errors, and power.</span></a>
-<a class="topic-card" href="Week_3/index.html"><span class="number">Week 03</span><span class="topic-title">Comparing groups</span><span class="topic-description">Two groups, multiple groups, categorical outcomes, and clinical importance.</span></a>
-<a class="topic-card" href="Week_4/index.html"><span class="number">Week 04</span><span class="topic-title">Correlation and causation</span><span class="topic-description">Scatterplots, correlation, confounding, and the beginnings of causal thinking.</span></a>
-<a class="topic-card" href="Week_5/index.html"><span class="number">Week 05</span><span class="topic-title">Measuring risk</span><span class="topic-description">Absolute risk, risk difference, relative risk, odds, NNT, and clear communication.</span></a>
-</div>
+## Five weeks, one connected analysis
 
-::: {.callout-tip}
-## Semester 1 is now a complete pathway
+Statistics is the collection, analysis, interpretation, and presentation of data. It is an essential tool for data scientists working in health and social care.
 
-Start at Topic 01 if the language is new. If you are revising a clinical paper or your laboratory book, enter at the relevant topic and use its **at-a-glance table**, **worked reasoning**, **common traps**, and **reporting template**.
+This course provides an introduction to statistics for data scientists in the health and social care sector. It takes an applied approach, analysing real-world data drawn from health, social, and care services using the statistical software R.
+
+No prior experience of statistics is required. However, familiarity with basic mathematical concepts is assumed, including the mean, median, variance, exponents, logarithms, and summations. Students are also expected to have some awareness of R programming and R Markdown, though not of specific packages or functions.
+
+The course begins by introducing core statistical ideas, including populations and samples. It then covers data measurement and presentation, descriptive statistics, probability distributions, and statistical inference. A range of statistical tests is introduced to support the comparison of groups and the testing of hypotheses.
+
+Later in the course, we explore correlation and causation, focusing on the important distinction between the two. Finally, the course concludes with an introduction to linear regression and its natural extensions, including logistic and multivariate regression, which you may encounter in future courses.
+
+::: semester-heading
+## Your five-week pathway
+
+From descriptive statistics to linear and logistic regressions. 
 :::
 
-## R Toolkit · use it in every semester
-
-::: {.r-toolkit-banner}
-<div>
-<span class="eyebrow">CROSS-SEMESTER REFERENCE</span>
-<h3>From first pipe to reproducible clinical analysis</h3>
-<p>Use the standalone R Toolkit whenever you need to decode code, prepare data, choose a visualisation or analysis, debug an error, inspect a model, report a result, or check reproducibility.</p>
-<div class="hero-actions">
-  <a href="R_Toolkit/index.html">Open the R Toolkit</a>
-  <a class="secondary" href="R_Toolkit/cheat-sheet.html">Complete cheat sheet</a>
-  <a class="secondary" href="R_Toolkit/sandbox.html">Practice sandbox</a>
-</div>
-</div>
-<pre><code>analysis_data &lt;- patients |&gt;
-  select(...) |&gt;
-  filter(...) |&gt;
-  mutate(...)</code></pre>
+::: topic-grid
+<a class="topic-card" href="week-1/index.html">[WEEK 01]{.number}[Describing Data]{.topic-title}[This week introduces the fundamentals of statistics, covering the distinction between descriptive and inferential statistics and their role in summarising data and generalising insights. Students will learn about distributions, measures of central tendency and spread, and how to visualise data effectively using tools like histrograms and box plots.]{.topic-description}</a> <a class="topic-card" href="week-2/index.html">[WEEK 02]{.number}[Inferential Statistics]{.topic-title}[This week explores inferential statistics, focusing on using sample data to make generalisations about populations. Key topics include hypothesis testing, the central limit theorem, p-values, and confidence intervals, providing a foundation for applying statistical inference in health and social care contexts.]{.topic-description}</a> <a class="topic-card" href="week-3/index.html">[WEEK 03]{.number}[Comparing Groups and Testing Hypotheses]{.topic-title}[This week, you will learn about statistical tests for comparing groups, including tests for equality of means, variances, and variable dependence. This week emphasises how to use these tests to make data-driven decisions in health and social care while ensuring rigour and reproducibility.]{.topic-description}</a> <a class="topic-card" href="week-4/index.html">[WEEK 04]{.number}[Correlation and Causation]{.topic-title}[This week, you will explore how relationships between variables are quantified and interpreted using correlation, and why association alone is not sufficient to infer cause and effect. The chapter introduces measures of association, estimation and hypothesis testing for correlation, and the limitations of correlational analyses. You will also examine why correlation does not imply causation.]{.topic-description}</a> <a class="topic-card" href="week-5/index.html">[WEEK 05]{.number}[Linear and Logistic Regression]{.topic-title}[This week you will cover the analysis of relationships between variables using regression techniques. You will learn how to quantify relationships with both continuous (linear) and discrete (logistic) outcomes, and understand the assumptions underpinning these methods.]{.topic-description}</a> 
 :::
 
+::: callout-note
+## Current course arrangements
 
-## The weekly rhythm
-
-::: {.fourfold}
-<div><strong>Theory</strong>Short explanations build a consistent conceptual foundation.</div>
-<div><strong>Code-along</strong>Follow an analysis from question to clinically meaningful interpretation.</div>
-<div><strong>Tutorial-lab</strong>Adapt the workflow and make decisions.</div>
+Consult the course area on Learn for current timetables, course and assessment information available on the handbooks, and announcements.
 :::
 
-## Five habits to carry into every topic
+Edinburgh Medical School · College of Medicine and Veterinary Medicine
 
-::: {.habit-grid}
-<div><strong>Keep the question visible</strong><span>A method is only useful when it estimates or tests something clinically meaningful.</span></div>
-<div><strong>Describe before modelling</strong><span>Data quality, distributions, missingness, and subgroups shape every later conclusion.</span></div>
-<div><strong>Report magnitude with uncertainty</strong><span>A p-value, model score, or category cannot replace an effect estimate and its plausible range.</span></div>
-<div><strong>Interrogate the assumptions</strong><span>Ask what the analysis needs to be true and what bias would do to the result.</span></div>
-<div><strong>Return to the health and social care context</strong><span>Population evidence informs—but never mechanically determines—an individual decision.</span></div>
-:::
