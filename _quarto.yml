@@ -4,7 +4,6 @@ project:
   render:
     - index.qmd
     - course-guide.qmd
-    - resources.qmd
     #- R_Toolkit/index.qmd
     #- R_Toolkit/assessment-analysis.qmd
     #- R_Toolkit/cheat-sheet.qmd
@@ -43,12 +42,8 @@ website:
         text: Home
       - href: course-guide.qmd
         text: Course guide
-      - href: Week_1/index.qmd
-        text: Topics
-      - href: resources.qmd
-        text: Resources
-      - href: R_Toolkit/index.qmd
-        text: R Toolkit
+      - href: genAI.qmd
+      - text: Generative AI policy
     right:
       - icon: github
         href: "https://github.com/DDI-Talent/research-and-evidence-based-medicine"
@@ -74,36 +69,8 @@ website:
             text: "04 · Correlation and causation"
           - href: Week_5/index.qmd
             text: "05 · Measuring risk"
-      - section: "R Toolkit · Cross-semester reference"
-        contents:
-          - href: R_Toolkit/index.qmd
-            text: "R Toolkit home"
-          - href: R_Toolkit/assessment-analysis.qmd
-            text: "Semester 1 analysis pathway"
-          - href: R_Toolkit/cheat-sheet.qmd
-            text: "Complete cheat sheet"
-          - href: R_Toolkit/reading-code.qmd
-            text: "Reading R code"
-          - href: R_Toolkit/tidyverse.qmd
-            text: "Tidyverse verbs"
-          - href: R_Toolkit/missing-data.qmd
-            text: "Missing data"
-          - href: R_Toolkit/visualisation.qmd
-            text: "Visualisation cookbook"
-          - href: R_Toolkit/analyses.qmd
-            text: "Analysis cookbook"
-          - href: R_Toolkit/objects.qmd
-            text: "Objects and models"
-          - href: R_Toolkit/debugging.qmd
-            text: "Debugging R"
-          - href: R_Toolkit/reproducibility.qmd
-            text: "Reproducibility"
-          - href: R_Toolkit/reporting.qmd
-            text: "Writing results"
-          - href: R_Toolkit/sandbox.qmd
-            text: "Practice sandbox"
-      - href: resources.qmd
-        text: Resources
+          - href: resources.qmd
+            text: Resources
   page-footer:
     left: "The University of Edinburgh · Edinburgh Medical School"
     right: "A living course notebook built with Quarto"
