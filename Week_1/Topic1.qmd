@@ -1,1 +1,30 @@
+---
+title: "Chapter 1: Describing Data"
+format: html
+---
 
+## 1.1 What is statistics?
+
+The Cambridge dictionary defines statistics in the following ways:
+
+1. Information based on the study of the number of times something
+happens or is present, or other numerical facts.
+2. The science of using information discovered from studying numbers.
+
+These definitions align with how we how we use statistics in everyday language. Without realising we utilise statistics in order to summarise information around us as well as try to generalise situations in order to make predictions in the future. For example we may have some data about care homes and want to know how many people are in each home, and whether those in one home are more likely to be healthier for longer. In the field of statistics, these types of questions are separated into to two categories – determined by the type of statistic we are trying to recover to answer our question. These two categories are **descriptive** and **inferential** statistics. Descriptive statistics are used for summarising, or describing observations. Inferential statistics are then used to make estimates or predictions about the wider world around us.
+
+
+The need for inferential statistics arises in that in most situations our data only represents a sample – which in itself allows us to calculate some descriptive statistic which may or may not reflect the true answer to our question. The objective of statistics is to not only provide statistics that summarise the observed data, such as the sample **mean** and **median**, but to also to quantify our uncertainty in these estimates. Here it is important to distinguish between two types of uncertainty: the uncertainty within the sample and the uncertainty from the sample.
+
+The former, uncertainty within the sample, uses the usual summary statistics that measure the spread of the observed data from the sample using values like the sample **standard deviation** and **inter-quartile** range. By contrast, the uncertainty from the sample describes how the summary statistics computed from the sample, including the sample standard deviation and inter-quartile range described earlier, may vary if different members of the population were selected to be within the sample. It is this type of uncertainty that is important to quantify when performing a statistical analysis.
+
+### 1.1.1 How to pick a "good" sample
+
+In the context of health and social care, statistics is an essential tool for making sense of data and informing decisions that can impact patient care, policy-making, and resource allocation. Before diving into the analysis of data, it’s crucial to understand how data is collected. One of the foundational concepts in statistics is the idea of a sample.
+
+A sample is a subset of a larger group, known as the **population**. Sometimes
+we have a misconception that a population in a health context is everybody on the planet. This would be correct if we wanted to be able to comment on the health landscape in the context of all of humanity – however this is rarely the case. In a given health context, the population includes every individual or item that fits a particular criterion. In health and social care, the population could be all patients with a particular condition, all residents in a community, or all users of a healthcare service. However, because it’s often impractical or impossible to collect data from every member of a population, researchers rely on samples, which are subsets assumed to represent this population.
+
+For example, suppose you want to understand the prevalence of diabetes in a city. Instead of surveying every resident, which would be costly and time-consuming, you could select a sample of residents that reflects the larger population. The goal is for the sample to be representative, meaning it accurately reflects the characteristics of the population. 
+
+Sampling is particularly critical in health and social care because decisions based on statistical analyses often have significant implications for individuals and communities. For instance, policy decisions regarding healthcare funding, treatment protocols, or public health interventions rely on data from samples. Therefore, creating a well-defined and representative sample is crucial for ensuring that these decisions are informed by accurate and reliable data.

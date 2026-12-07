@@ -1,0 +1,142 @@
+---
+title: "Chapter 1: Describing Data"
+format: html
+---
+
+## 1.3 The normal distribution
+The normal distribution is one of the most important concepts in statistics, especially in the fields of health and social care. It describes how data is distributed in many natural phenomena, with a large number of observations clustering around the central value and fewer observations occurring as you move away from this centre. This distribution is known as the bell curve due to its characteristic shape (see Fig. 1.9). In health and social care, many physiological measurements, such as height, blood pressure, and cholesterol levels, are normally distributed in the population. Understanding this distribution allows researchers and healthcare professionals to interpret data, make predictions, and apply statistical methods effectively.
+
+```{r message=FALSE, warning=FALSE, echo = FALSE, include= TRUE}
+x <- seq(-4, 4, by=0.1)
+y <- dnorm(x, mean=0, sd=1)
+plot(x, y, type="l", col="blue", lwd=2,
+     main = "Standard Normal Distrubtion",
+     xlab = "Value", 
+     ylab = "Density Probability")
+polygon(x, y, col = "lightblue")
+```
+Figure 1.9: Standard normal distribution (bell curve)
+
+A key feature of the normal distribution is its symmetry. The mean, median, and mode are all the same in a perfectly normal distribution. Additionally, the spread of the data around this central point is quantified by the standard deviation, which measures how much individual data points deviate from the mean.
+
+The normal distribution also provides a foundation for many statistical techniques, such as hypothesis testing, confidence intervals, and regression analysis. In this section, we will explore its properties, the use of Z-scores to standardise data, and its applications in health and social care settings.
+
+### 1.3.1 Properties of the normal distribution
+
+The normal distribution has several defining properties that make it useful for analysing data, especially in health and social care. These properties help us understand the spread and structure of the data, and they are the foundation for many statistical methods.
+
+One of the most important characteristics of the normal distribution is its symmetry. The left and right sides of the distribution are mirror images of each other, centred around the mean. This symmetry gives the distribution its characteristic bell-shaped curve. In health data, this means most observations (e.g., patient ages, blood pressure levels) will cluster around the mean, with fewer values found as we move further from the centre.
+
+In a perfectly normal distribution, the mean, median, and mode all coincide at the centre of the distribution. This contrasts with skewed distributions where these measures differ. In the case of normal distribution:
+- The mean is the arithmetic average.
+- The median is the middle value when the data is ordered.
+- The mode is the most frequently occurring value.
+
+In practice, this means that for normally distributed data, the mean is a good summary measure, as it captures both the central tendency and the symmetry of the data.
+
+The standard deviation (σ) is a key measure of spread that tells us how far the values in a dataset tend to deviate from the mean. In a normal distribution, most of the data falls within a predictable range around the mean. This is summarised by the 68-95-99.7 (empirical) Rule:
+- 68% of the data falls within one standard deviation of the mean (μ ± 1σ).
+- 95% of the data falls within two standard deviations of the mean (μ ± 2σ).
+- 99.7% of the data falls within three standard deviations of the mean (μ ± 3σ).
+
+This property is extremely useful in practice because it allows us to make predictions about the distribution of values. For instance, in a clinical setting, we can estimate that approximately 95% of patients will have test results within two standard deviations of the mean.
+
+The height and width of the normal distribution curve are determined by the mean (μ) which locates the centre of the distribution, whilst the standard deviation (σ) determines the spread or width of the curve. A larger standard deviation results in a wider and flatter curve, while a smaller standard deviation creates a narrower, taller curve. This means that the standard deviation not only measures the spread of the data but also influences the overall shape of the bell curve.
+
+### 1.3.2 Z-scores and standard normal distribution
+
+The Z-score is a statistical measurement that describes a value’s relationship to the mean of a group of values. It indicates how many standard deviations a data point is from the mean. Z-scores are especially useful because they allow us to standardise different datasets and make meaningful comparisons, regardless of the original units or scales of measurement.
+
+A Z-score (also known as a standard score) tells you how far away a given value is from the mean, expressed in terms of standard deviations. The formula to calculate a Z-score is:
+
+$$
+Z = \frac{(x - \mu)}{\sigma}
+$$
+
+Where:
+
+- x is the individual value,
+- μ is the mean of the dataset,
+- σ is the standard deviation.
+
+A Z-score of:
+
+- 0 means the value is exactly at the mean,
+- Positive Z-scores indicate values above the mean,
+- Negative Z-scores indicate values below the mean.
+
+When data is transformed into Z-scores, it follows the standard normal distribution, which is a special case of the normal distribution with a mean of 0 and a standard deviation of 1. The standard normal distribution is useful because it allows us to compare values across different datasets or distributions. In practical terms, converting raw data into Z-scores allows us to interpret the values more easily and make predictions.
+
+For example, using Z-scores, we can determine the probability of a value falling within a certain range, or identify how extreme a particular data point is compared to the rest of the dataset. This is particularly useful in health and social care when comparing test scores, lab results, or patient data that may come from different populations or have different units of measurement. 
+
+Z-scores are especially helpful in clinical and diagnostic settings. For example, suppose a patient’s cholesterol level is 5.8 mmol/L. To determine whether this level is normal or concerning, you can calculate its Z-score relative to the population mean and standard deviation for cholesterol levels.
+
+If the Z-score is close to 0, it means the value is near the average cholesterol level for the population. A higher positive Z-score would indicate that the cholesterol level is significantly higher than the population mean, while a negative Z-score would indicate a lower-than-average level. This method is applicable to many types of health data, such as blood pressure readings, cognitive test scores, or even hospital stay durations. 
+
+Suppose the mean cholesterol level for a population is 5.0 mmol/L, with a standard deviation of 1.0 mmol/L. If a patient has a cholesterol level of 6.5 mmol/L, we can calculate the Z-score as follows:
+
+$$
+Z = \frac{6.5 - 5.0}{1.0} = 1.5
+$$
+
+This Z-score of 1.5 indicates that the patient’s cholesterol level is 1.5 standard deviations above the population mean.
+
+Here’s how you can calculate Z-scores in R using tidyverse functions. In this example, we assume you have a dataset with a variable called cholesterol that contains the cholesterol levels of different patients.
+
+```{r, eval = FALSE}
+# Step 1: Load the tidyverse package
+library(tidyverse)
+
+# Step 2: Load your data
+data <- read_csv("your_dataset.csv")
+
+# Step 3: Calculate the Z-score for cholesterol
+data <- data %>%
+  mutate(z_score_cholesterol = 
+           (cholesterol - mean(cholesterol, na.rm =TRUE)) /
+           sd(cholesterol, na.rm = TRUE))
+
+# Step 4: View the updated data with Z-scores
+print(data)
+```
+
+### 1.3.3 Applications of the normal distribution in health and social care
+
+The normal distribution plays a vital role in health and social care because many biological measurements and health-related variables tend to follow this distribution. Understanding and applying the normal distribution helps professionals in these fields make informed decisions, identify abnormalities, and design interventions that improve patient outcomes. Here are some key applications of the normal distribution in health and social care.
+
+### Clinical Measurements and Diagnostics
+
+Many biological variables, such as blood pressure, cholesterol levels, body temperature, and height, are normally distributed in populations. By recognising this, healthcare providers can determine the “normal” range for a particular measurement. For instance:
+
+- Blood pressure: If we know the mean systolic blood pressure in a healthy population is 120 mmHg with a standard deviation of 10 mmHg, we can use the normal distribution to predict that 95% of individuals will have systolic blood pressure within the range of 100 to 140 mmHg. Measurements outside this range might indicate potential health issues that require further investigation.
+- Cholesterol levels: The normal distribution helps clinicians determine whether a patient’s cholesterol level is typical or unusually high/low. By converting a raw cholesterol reading into a Z-score, the clinician can easily see how the reading compares to the general population.
+
+This type of analysis allows healthcare professionals to make data-driven decisions about whether to take preventive actions, monitor a patient more closely, or provide treatment.
+
+### Thresholds for Clinical Decision-Making
+
+The normal distribution is often used to establish clinical thresholds for diagnostic tests and screening tools. For example:
+
+- Blood glucose levels: Thresholds for diagnosing diabetes or pre-diabetes are often based on population averages and standard deviations of fasting blood glucose measurements. Clinicians use these thresholds to classify patients into risk categories.
+- BMI (Body Mass Index): BMI values for a population are typically normally distributed. Healthcare providers can use this distribution to identify individuals who are underweight, have a healthy weight, are overweight, or are obese based on where their BMI falls within the standard population distribution.
+
+In practice, thresholds for certain health conditions are often set at the extreme ends of the normal distribution (for example, at Z-scores greater than 2 or less than -2), indicating that only a small percentage of the population falls into these categories.
+
+### Quality Control in Healthcare
+
+In healthcare settings, the normal distribution is used to monitor and improve the quality of services through statistical process control (SPC). By tracking healthcare outcomes and ensuring they fall within expected ranges (based on a normal distribution), administrators and clinicians can detect deviations that might signal a problem.
+
+For example:
+
+- Patient wait times: Monitoring patient wait times at a clinic and comparing them to a normal distribution can help identify when service delivery is outside the norm, prompting further investigation.
+- Surgical success rates: Tracking the success rates of surgeries and ensuring they fall within an expected normal range helps maintain high standards of care. Significant deviations from this range may indicate underlying issues that need to be addressed.
+
+
+### Risk Assessment and Predictive Modelling
+
+Risk assessment in healthcare often relies on the normal distribution to estimate the probability of health events occurring, such as the likelihood of a patient developing a particular condition based on test results. Predictive models based on the normal distribution allow healthcare providers to assess risks and take preventive measures. For instance:
+
+- Cardiovascular risk: Predictive models that estimate a patient’s risk of cardiovascular disease often assume a normal distribution for key variables, such as cholesterol and blood pressure. By assessing where a patient’s values fall on this distribution, healthcare providers can make informed decisions about lifestyle interventions or medications.
+- Population health management: In public health, normal distribution models are used to predict health outcomes for larger populations, such as the spread of diseases or the impact of new health policies. These models can inform the design of health campaigns or preventive measures targeting at-risk populations.
+
+In summary, the normal distribution is widely applied in health and social care for clinical diagnostics, risk assessment, clinical trial analysis, and quality control. It enables healthcare providers to interpret patient data in a standardised way, make informed decisions, and improve the quality of care. By understanding the normal distribution, health professionals can better assess the typical range of outcomes and detect deviations that might indicate health issues or areas for improvement.

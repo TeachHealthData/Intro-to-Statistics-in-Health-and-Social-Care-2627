@@ -1,0 +1,290 @@
+---
+title: "Chapter 1: Describing Data"
+format: html
+---
+
+## 1.2 Distributions
+
+After collecting data through sampling, the next step in the statistical process is to organise, summarise, and make sense of that data. The next fundamental concept, to be aware of in statistics, is the idea of a distribution. Understanding distributions is key to interpreting and analysing data in health and social care settings.
+
+A distribution refers to the way in which the values of a variable are spread or dispersed across a range of possible values. It provides a comprehensive view of how data points are observed, whether they cluster around certain values or are spread out across a wider range. In health and social care, understanding the distribution of data can reveal important patterns and trends. For example, analysing the distribution of blood pressure readings in a population can help identify common levels and detect outliers that might indicate potential health issues.
+
+Distributions can be described using various statistical tools and concepts, each providing a different perspective on the data:
+
+- **Frequency tables**: A method of organising data to show how often each value occurs.
+- **Measures of central tendency**: These include the mean, median, and mode, which summarise the central or typical value in a data set.
+- **Measures of spread**: These include range, variance, and standard deviation, which describe how spread out the data values are.
+- **Visualising the frequency distribution**: Techniques like histograms
+and bar charts are used to graphically represent the distribution, making
+it easier to interpret and communicate findings.
+
+In the context of health and social care, understanding distributions is crucial for several reasons. Firstly, analysing the distribution of health-related variables helps in identifying what constitutes normal versus abnormal values, such as blood glucose levels or BMI. Secondly, distributions enable comparisons between different groups or time periods. For example, by comparing the distribution of mental health scores before and after an intervention, healthcare providers can assess the intervention’s effectiveness. Furthermore, an accurate interpretation of data distributions supports informed decision-making. For instance, understanding the distribution of healthcare needs within a community can guide the allocation of resources and the provision of services more effectively.
+
+Lastly, clear representation of data distributions, particularly through visual tools, is vital for communicating complex information to a wide range of stakeholders, including patients, practitioners, and policymakers. Visualising data distributions helps make the information more accessible and understandable, facilitating better communication and decision-making processes. 
+
+In the following sub-sections, we will explore different aspects of distributions in more detail, starting with frequency tables. These tools will help you organise and interpret the data you’ve collected, providing a foundation for deeper statistical analysis.
+
+### Frequency tables.
+
+A frequency table lists the different values or categories of a variable and records how often each one occurs. This is known as the frequency of the value. By organising the data in this way, frequency tables make it easier to observe patterns,identify common values, and detect any unusual or unexpected occurrences. 
+
+For example, consider a dataset containing the ages of patients admitted to a hospital over a month. The ages might be distributed across a wide range, from infants to elderly individuals. A frequency table would allow us to quickly see how many patients fall into each age group, revealing patterns such as a higher number of admissions in certain age brackets.
+
+To create a frequency table, follow these steps:
+1. List the Values or Categories: Start by listing all possible values or categories of the variable. For numerical data, you might group the data into intervals or classes (e.g., age groups 0-10, 11-20, etc.). For categorical data, simply list each category (e.g., types of healthcare services).
+
+2. Count the Frequencies: Go through your dataset and count how many times each value or category occurs. Record these counts next to the corresponding values or categories.
+
+3. Include Relative Frequencies (Optional): Sometimes, it’s useful to include the relative frequency of each value, which is the proportion of the total data that each value represents. This is calculated by dividing the frequency of each value by the total number of data points. Relative frequencies are often expressed as percentages.
+
+4. Add Cumulative Frequencies (Optional): For certain analyses, particularly with ordinal or numerical data, you may want to include cumulative frequency. This shows the running total of frequencies as you move through the table, helping to identify medians or other percentiles.
+
+To illustrate how we describe and visualise data, we will use a real biomedical dataset: the **NHANES** (National Health and Nutrition Examination Survey) dataset. This dataset contains a wide range of health-related measurements collected from a large, representative sample of the US population. For now, we focus on a single quantitative variable: pulse, measured in beats per minute (bmp).
+
+We begin by loading the dataset and selecting the variable of interest. When a numerical variable takes many possible values, it is often helpful to group observations into intervals, or bins. Here, we group pulse measurements into bins of width 10 bpm.
+
+```{r, message = FALSE, warning = FALSE}
+library(tidyverse)
+library(NHANES)
+library(gt)
+data("NHANES")
+
+pulse_data <- NHANES %>%
+  select(Pulse)
+
+bins <- seq(40, 140, by = 10)
+
+pulse_freq <- pulse_data %>%
+  mutate(Pulse_bin = cut(Pulse, breaks = bins)) %>%
+  count(Pulse_bin, name = "Frequency") %>%
+  mutate(Pulse_bin = as.character(Pulse_bin)
+         )
+
+pulse_table <- pulse_freq %>%
+  gt() %>%
+  cols_label(
+    Pulse_bin = "Pulse (bpm)",
+    Frequency = "Frequency") %>%
+  tab_header(
+    title = "Figure 1.1: Distribution of Pulse Measurements")
+pulse_table
+```
+Figure 1.1: Frequency table showing the distribution of pulse measurements (in beats per minute) from the NHANES dataset, grouped into intervals of width 10 bpm. Grouping continuous data into bins allows the overall structure of the distribution to be summarised numerically.
+
+This frequency table, shown in Figure 1.1 shows how many individuals fall into each pulse interval. Grouping values in this way allows us to see the overall structure of the data without focusing on individual measurements.
+
+```{r, , message = FALSE, warning = FALSE}
+pulse_data %>%
+  ggplot(aes(x = Pulse)) +
+  geom_histogram(binwidth = 10,boundary = 40,color = "black",fill = "lightblue") +
+  labs(
+    title = "Figure 1.2: Histogram of Pulse Measurements",
+    x = "Pulse (bpm)",
+    y = "Frequency")
+```
+Figure 1.2: Histogram of pulse measurements from the NHANES dataset using bins of width 10 bpm. The histogram provides a visual representation of the frequency distribution and highlights the overall shape, central region, and spread of the data.
+
+A histogram, Figure 1.2, can provide a visual representation of the frequency table. Each bar corresponds to a bin, and its height represents the number of observations within that range. Histograms are useful for identifying the shape of the distribution, where most values lie, and whether there are unusually low or high observations. Another way to summarise a single numerical variable is using a boxplot. Unlike histograms, boxplots are constructed from summary statistics (introduced in the next Section 1.2.2) rather than bins.
+
+The boxplot, as seen in Figure 1.3, displays the median, the lower and upper quartiles, and the overall spread of the data. Because we are visualising only one variable, the horizontal axis does not convey any information and is therefore suppressed.
+
+```{r, , message = FALSE, warning = FALSE}
+pulse_data %>%
+  ggplot(aes(y = Pulse)) +
+  geom_boxplot(fill = "lightgreen", color = "black") +
+  labs(title = "Figure 1.3: Boxplot of Pulse Measurements"
+       ,y = "Pulse(bpm)") +
+  theme(axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank())
+```
+Figure 1.3: Boxplot of pulse measurements from the NHANES dataset. The boxplot summarises the distribution using the median and quartiles and provides a compact view of variability and potential outlying values.
+
+Frequency tables, histograms, and boxplots each provide a different perspective on the same data. Frequency tables give precise numerical counts, histograms reveal the shape of the distribution, and boxplots provide a compact summary of central tendency and variability. In practice, it is often helpful to use more than one of these representations when exploring a dataset.
+
+### 1.2.2 Measures of central tendency. 
+
+Measures of central tendency are essential statistical tools that summarise a dataset by identifying the central point around which the data values tend to cluster. In health and social care, understanding these measures helps to draw meaningful conclusions from data, such as determining the average recovery time for patients or the typical age of service users.
+
+There are three primary measures of central tendency that we will cover in this course: the mean, the median, and the mode. Each of these provides a different perspective on what might be considered the “average” or “central” value in a dataset.
+
+- **Mean**: The mean, often referred to as the average (noting we can also call other measures of central tendency the average), is calculated by summing all the values in the dataset and then dividing by the number of values. The mean is widely used but can be sensitive to extreme values, known as outliers. For example, if one patient has an exceptionally long hospital stay, it can skew the mean upwards.
+- **Median**: The median is the middle value when all the data points are arranged in ascending or descending order. If the dataset has an odd number of observations, the median is the middle value; if it has an even number, the median is the mean of the two middle values. The median is particularly useful in skewed distributions or when outliers are present, as it is not affected by extreme values.
+- **Mode**: The mode is the value that occurs most frequently in the dataset. A dataset may have one mode, more than one mode, or no mode at all if no value repeats. The mode is often used with categorical data, such as identifying the most common diagnosis in a clinic.
+
+The choice of which measure of central tendency to use depends on the nature of the data and the specific context of the analysis. The mean is most appropriate for data that is symmetrically distributed without outliers, such as the average height of a group of patients, whilst the median is better suited for skewed distributions or data with outliers, such as income levels in a population, where a few very high values might distort the mean. The mode is typically reserved for when dealing with categorical data or when the most common item in a dataset is of interest, such as the most frequently prescribed medication.
+
+Throughout this section, we continue using the Pulse variable from the NHANES dataset to demonstrate the differences between the three measures of central tendency mentioned above. We first calculate the mean pulse and overlay it on the histogram to see where it lies relative to the distribution.
+
+```{r message=FALSE, warning=FALSE}
+mean_pulse <- pulse_data %>%
+  summarise(mean_pulse = mean(Pulse, na.rm = TRUE)) %>%
+  pull(mean_pulse)
+
+pulse_data %>%
+  ggplot(aes(x = Pulse)) +
+  geom_histogram(binwidth = 10, boundary = 40, color = "black", fill =
+                   "lightblue") +
+  geom_vline(xintercept = mean_pulse, color = "red", linetype = "dashed",
+             size = 1) +
+  labs(title = paste("Figure 1.4: Histogram of Pulse Measurements
+  (Mean=", round(mean_pulse, 2), "bpm)"),
+       x = "Pulse (bpm)",
+       y = "Frequency"
+)
+```
+Figure 1.4: Histogram of pulse measurements from the NHANES dataset with the sample mean indicated by a dashed red vertical line. The mean summarises the centre of the distribution but is sensitive to unusually high or low values.
+
+The dashed vertical line on Figure 1.4, indicates the mean pulse value. Visualising the mean in this way helps us understand how it relates to the overall shape of the distribution. Next we can calculate the median pulse and overlay it on the same histogram, alongside the mean, to allow direct comparison.
+
+```{r message=FALSE, warning=FALSE}
+median_pulse <- pulse_data %>%
+  summarise(median_pulse = median(Pulse, na.rm = TRUE)) %>%
+  pull(median_pulse)
+
+pulse_data %>%
+  ggplot(aes(x = Pulse)) +
+  geom_histogram(binwidth = 10, boundary = 40, color = "black", fill = 
+                   "lightblue") +
+  geom_vline(xintercept = mean_pulse, color = "red", linetype = "dashed",
+             size = 1) +
+             geom_vline(xintercept = median_pulse, color = "blue",
+             linetype = "dashed", size = 1) +
+  labs(
+    title = paste("Figure 1.5: Histogram of Pulse Measurements",
+                  "\n (Mean=", round(mean_pulse, 2), "bpm;",
+                  "Median =", round(median_pulse, 2), "bpm)"),
+    x = "Pulse (bpm)",
+    y = "Frequency")
+ 
+```
+Figure 1.5: Histogram of pulse measurements from the NHANES dataset with the sample mean (red dashed line) and median (blue dashed line) overlaid. Comparing the mean and median provides insight into the symmetry or skewness of the distribution.
+
+Comparing the locations of the mean and median on Figure 1.5 can provide insight into the symmetry or skewness of the distribution. We calculate the mode of the pulse measurements and overlay it on the histogram together with the mean and median.
+
+```{r message=FALSE, warning=FALSE}
+mode_pulse <- pulse_data %>% 
+  filter(!is.na(Pulse)) %>%
+  group_by(Pulse) %>%
+  summarise(Frequency = n()) %>%
+  arrange(desc(Frequency)) %>%
+  slice(1) %>%
+  pull(Pulse)
+
+pulse_data %>%
+  ggplot(aes(x = Pulse)) +
+  geom_histogram(binwidth = 10, boundary = 40, color = "black", fill =
+                   "lightblue") +
+  geom_vline(xintercept = mean_pulse, color = "red", linetype = "dashed",
+             size = 1) +
+             geom_vline(xintercept = median_pulse, color = "blue",
+             linetype = "dashed", size = 1) +
+             geom_vline(xintercept = mode_pulse, color = "green", 
+                        linetype= "dashed", size = 1) +
+  labs(
+    title = paste("Figure 1.6: Histogram of Pulse Measurements\n",
+                  "(Mean =", round(mean_pulse, 2), "bpm;",
+                  "Median =", round(median_pulse, 2), "bpm;",
+                  "Mode =", round(mode_pulse, 2), "bpm)"),
+    x = "Pulse (bpm)",
+    y = "Frequency"
+)
+```
+Figure 1.6: Histogram of pulse measurements from the NHANES dataset with the mean (red), median (blue), and mode (green) indicated by dashed vertical lines. Although all three are measures of central tendency, they may take different values depending on the shape of the distribution.
+
+Viewing all three measures together in Figure 1.6, highlights that different definitions of “centre” can yield different values. Which measure is most appropriate depends on the context, the distribution of the data, and the question being asked.
+
+### 1.2.3 Measures of spread.
+
+While measures of central tendency (like the mean, median, and mode) help summarise where the data clusters, they do not tell the full story. To better understand the variability or dispersion in the data, we use measures of spread. In health and social care, this can provide important insights into the consistency or variability of health outcomes, patient characteristics, or service utilisation.
+
+Measures of spread quantify how much the data points in a dataset differ from each other and from the central value. They help answer questions like: Are all patients’ recovery times similar, or do they vary greatly? How consistent are patients’ blood pressure levels? The most common measures of spread include:
+
+- **Range**: The simplest measure of spread, calculated as the difference between the maximum and minimum values in the dataset. The range provides a sense of how wide the distribution is, but it is sensitive to outliers.
+- **Interquartile Range (IQR)**: The IQR measures the range of the middle 50% of the data. It is calculated as the difference between the third quartile (75th percentile) and the first quartile (25th percentile). The IQR is useful because it is resistant to outliers and skewed data, focusing only on the central part of the distribution.
+- **Variance**: Variance measures the average squared difference between each data point and the mean. It gives an indication of the overall spread of the data but is less intuitive to interpret because the unit of variance is squared.
+- **Standard Deviation**: Standard deviation is the square root of the variance, bringing the measure back to the original units of the data. It provides a more interpretable sense of how much data points typically deviate from the mean. A higher standard deviation indicates more variability, while a lower standard deviation suggests the data points are closer to the mean.
+
+Typically in the health and social care, we use measures of spread alongside measures of central tendency as critical mechanism for understanding variability in patient data. For example, when assessing patient recovery times after surgery, the mean recovery time might be similar across two hospitals, but the standard deviation could reveal that one hospital has more consistent recovery times, while the other shows more variability, indicating the presence of outliers or differing care processes.
+
+In this section, we again use the **Pulse** variable from the NHANES dataset. We first calculate the standard deviation of the pulse measurements. We then visualise how observations are distributed within one, two, and three standard deviations of the mean by shading these regions on the histogram.
+
+```{r message=FALSE, warning=FALSE}
+sd_pulse <- pulse_data %>%
+  summarise(sd_pulse = sd(Pulse, na.rm = TRUE)) %>%
+  pull(sd_pulse)
+
+pulse_sd_df <- pulse_data %>%
+  mutate(sd_band = case_when(
+    abs(Pulse - mean_pulse) <= sd_pulse ~ "Within 1 SD",
+    abs(Pulse - mean_pulse) <= 2 * sd_pulse ~ "12 SDs", 
+    abs(Pulse - mean_pulse) <= 3 * sd_pulse ~ "23 SDs",
+    TRUE ~ "> 3 SDs")
+    )
+
+pulse_sd_df %>%
+  ggplot(aes(x = Pulse, fill = sd_band)) +
+  geom_histogram(binwidth = 10,boundary = 40,colour = "black")+
+  geom_vline(xintercept = mean_pulse,colour = "red",linetype = "dashed",
+             linewidth = 1) +
+  scale_fill_manual(
+    values = c("Within 1 SD" = "#A6CEE3",
+               "12 SDs" = "#FDBF6F",
+               "23 SDs" = "#B2DF8A",
+               "> 3 SDs" = "#FB9A99")) +
+  labs(title = paste("Figure 1.7: Histogram of Pulse Measurements\n",
+                     "(Mean =", round(mean_pulse, 2), "bpm;", 
+                     "SD =", round(sd_pulse, 2), "bpm)"),
+       x = "Pulse (bpm)",
+       y = "Frequency",
+       fill = "Distance from mean")
+```
+Figure 1.7: Histogram of pulse measurements from the NHANES dataset with regions shaded according to their distance from the mean. The coloured bands indicate observations lying within one, two, and three standard deviations of the mean, illustrating how variability is distributed around the central value.
+
+Shading the histogram in Figure 1.7 this way helps illustrate how much of the data lie close to the mean and how extreme values become increasingly rare as we move further away from it. Below, we combine the measures of central tendency introduced earlier with the measures of spread calculated in this section.
+
+
+```{r message=FALSE, warning=FALSE}
+library(modeest) # calculates the most frequent value
+measures_table <- tibble(
+  Measure = c("Mean",
+              "Median",
+              "Mode",
+              "Standard␣Deviation",
+              "Range",
+              "Interquartile Range"),
+  Value = c(
+    round(mean(NHANES$Pulse, na.rm = TRUE), 2),
+    round(median(NHANES$Pulse, na.rm = TRUE), 2),
+    round(mfv(NHANES$Pulse, na_rm = TRUE), 2),
+    round(sd(NHANES$Pulse, na.rm = TRUE), 2),
+    paste0(min(NHANES$Pulse, na.rm = TRUE), "-", 
+           max(NHANES$Pulse, na.rm = TRUE)),
+    round(IQR(NHANES$Pulse, na.rm = TRUE), 2))
+  )
+
+measures_gt <- measures_table %>% 
+  gt() %>%
+  cols_label(
+    Measure = "Measure of Central Tendency/Spread",
+    Value = "Value") %>%
+  tab_header(
+  title = "Figure 1.8: Measures of Central Tendency and Spread for Pulse Measurements")
+measures_gt
+```
+
+Figure 1.8: Summary table of key measures of central tendency and spread for pulse measurements from the NHANES dataset, including the mean, median, mode, standard deviation, range, and interquartile range.
+
+Combining everything into one big table as above may seem like a great idea. Sometimes it is. Other times this is a big ‘no’ since it can convolute the message we are trying to portray by providing the reader with conflicting information. Naturally we should not pick and choose results to fit our favourite dialogue. Instead we should take into account all the considerations that we have read about throughout the last couple of subsections.
+
+### A note on the accuracy of numerical calculations
+
+When working with statistics, many calculations are undertaken in order to
+summarise data into a number of key summary values such as measures of
+central tendency and spread. Reporting these values to exact precision is often impractical and usually impossible, so it is typical to state the statistical values as rounded numbers to an appropriate number of significant figures.
+
+It is therefore tempting to perform all calculations at the level of the reporting precision, but doing so risks introducing inaccuracy in the reported values.
+
+To reduce the risk of the adverse consequences of compound rounding error, ensure that you are working to a sufficiently high enough degree of accuracy (ideally at least two or more significant figures) than the desired level of accuracy when reporting the final result. To illustrate, consider we retrieve the variance but wish to know the standard deviation. We should report the variance to four significant figures, and then the standard deviation to two significant figures.
+
+It is important to emphasise, there is no ‘correct’ or universally agreed answer to the number of significant figures that should be used. The main thing is, be consistent!

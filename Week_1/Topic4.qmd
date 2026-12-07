@@ -1,0 +1,140 @@
+---
+title: "Chapter 1: Describing Data"
+format: html
+---
+
+## 1.4 Multivariate Visualisation.
+
+So far, we have focused on describing and visualising **single variables**. In practice, however, we are often interested in understanding how measurements vary across underlying groups, or how two variables relate to one another. This section introduces graphical tools for exploring these situations.
+
+### Faceted visualisations: one variable with an underlying grouping
+
+Suppose we have a variable of interest, such as pulse rate, but we suspect that it may differ across groups; for example, according to whether an individual engages in vigorous physical activity. One way to explore this is through **faceted visualisations**, where we repeat the same plot separately for each level of a grouping variable.
+
+Let’s go back to our pulse measurements and consider vigorous physical activity status from the NHANES dataset.
+
+```{r, message=FALSE, warning=FALSE}
+library(tidyverse)
+library(NHANES)
+library(gt)
+
+data(NHANES)
+
+pulse_data_faceted <- NHANES |>
+  select(Pulse, PhysActive)
+
+pulse_data_faceted |>
+  ggplot(aes(x = Pulse)) + 
+  geom_histogram(binwidth = 10, boundary = 40, color = "black", fill =
+                   "lightblue") +
+  labs(title = "Figure 1.10: \nHistogram of Pulse Measurements by Vigorous Activity",
+       x = "Pulse (bpm)",
+       y = "Frequency") +
+  facet_wrap(~ PhysActive)
+```
+
+Figure 1.10: Faceted histograms showing the distribution of pulse measurements from the NHANES dataset, separated by vigorous physical activity status. While this allows comparison across groups, differences in bar heights may reflect group size rather than differences in central tendency.
+
+While faceted histograms, like the one in Figure 1.10 allow us to compare distributions across groups, they can be difficult to interpret. Differences in bar heights may reflect group size rather than meaningful differences in the distribution, and it can be hard to compare central tendency visually. A clearer alternative is the faceted boxplot, which summarises each group using medians and quartiles.
+
+```{r, message=FALSE, warning=FALSE}
+pulse_data_faceted |>
+  ggplot(aes(y = Pulse)) +
+  geom_boxplot(fill = "lightgreen", color = "black") +
+  labs(title = "Figure 1.11: \nBoxplot of Pulse Measurements by Vigorous Activity",
+       y = "Pulse (bpm)") +
+  facet_wrap(~ PhysActive) +
+  theme(axis.title.x = element_blank(),
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank()
+        )
+```
+Figure 1.11: Faceted boxplots of pulse measurements by vigorous physical activity status. Boxplots summarise each group using the median and interquartile range, making it easier to compare central tendency and spread across groups.
+
+Faceted boxplots, like Figure 1.11 make it easier to compare medians and interquartile ranges across groups. At this stage, we can begin to speculate about differences between groups, although formal statistical testing (such as ANOVA) is required to draw conclusions. This will be covered later in the course.
+
+Finally, violin plots provide a more holistic view of the distribution within each group. Violin plots, like Figure 1.12 trade some precise summary information for a clearer picture of the overall shape of each distribution.
+
+```{r, message=FALSE, warning=FALSE}
+pulse_data_faceted |>
+  ggplot(aes(x = PhysActive, y = Pulse)) +
+  geom_violin(fill = "lightcoral", color = "black") +
+  labs(title = "Figure 1.12: \nViolin Plot of Pulse Measurements by Vigorous Activity",
+       x = "Vigorous Physical Activity",
+       y = "Pulse (bpm)"
+)
+```
+Figure 1.12: Faceted violin plots of pulse measurements by vigorous physical activity status. Violin plots provide a holistic view of the distribution within each group by combining density information with summary statistics.
+
+### Visualising two variables
+
+When visualising two variables together, the choice of plot depends primarily on the data types of the variables involved. A useful first step is always to ask: *What type of variable is each one?*
+
+Two categorical (discrete) variables When both variables are categorical, it is helpful to first create a contingency table, as shown in Figure 1.13, showing the counts of each combination.
+
+```{r, message=FALSE, warning=FALSE}
+physactive_diabetes <- NHANES |>
+  select(PhysActive, Diabetes)
+
+physactive_diabetes_table <- physactive_diabetes |>
+  group_by(PhysActive, Diabetes) |>
+  summarise(Frequency = n()) |>
+  ungroup() |> 
+  gt() |>
+  cols_label(PhysActive = "Vigorous Physical Activity"
+             ,Diabetes = "Diabetes Status",
+             Frequency = "Frequency") |>
+  tab_header(title ="Contingency Table of Physical Activity and Diabetes Status")
+
+physactive_diabetes_table
+```
+Figure 1.13: Contingency table showing the frequency of individuals by vigorous physical activity status and diabetes status in the NHANES dataset. Such tables provide a numerical summary of the joint distribution of two categorical variables.
+
+Grouped and stacked bar charts, Figures 1.14 and 1.15 provide visual summaries of the same information.
+
+```{r, message=FALSE, warning=FALSE}
+physactive_diabetes |> 
+  ggplot(aes(x = PhysActive, fill = Diabetes)) +
+  geom_bar(position = "dodge", color = "black") +
+  labs(
+    title = "Figure 1.14: Physical Activity vs Diabetes Status",
+    x = "Vigorous Physical Activity",
+    y = "Count",
+    fill = "Diabetes Status"
+)
+```
+
+Figure 1.14: Grouped bar chart illustrating the relationship between vigorous physical activity and diabetes status. Bar heights show counts within each category, allowing comparison across levels of physical activity.
+
+```{r, message=FALSE, warning=FALSE}
+physactive_diabetes |>
+  ggplot(aes(x = PhysActive, fill = Diabetes)) +
+  geom_bar(position = "fill", color = "black") +
+  labs(
+    title = "Figure 1.15: Physical Activity vs Diabetes Status (Proportional)",
+    x = "Vigorous Physical Activity",
+    y = "Proportion",
+    fill = "Diabetes Status")
+```
+Figure 1.15: Proportional stacked bar chart showing diabetes status within levels of vigorous physical activity. Each bar represents proportions rather than counts, making differences in relative frequencies easier to compare across groups.
+
+At this stage, we can speculate about whether physical activity and diabetes status are related, but formal testing (using the χ2 test) is required to answer this rigorously and will be introduced later in the course.
+
+**Two numerical variables.** When both variables are numerical, a scatter plot is the standard choice. Each point represents one individual, allowing us to identify patterns, trends, and potential outliers. We can also add a fitted regression line, like in Figure 1.16 to highlight the overall trend, although interpretation of this line formally requires correlation and regression techniques, which will be covered later in the course.
+
+```{r, message=FALSE, warning=FALSE}
+pulse_age <- NHANES |>
+  select(Pulse, Age) |>
+  filter(Age >= 18) 
+
+pulse_age |>
+  ggplot(aes(x = Age, y = Pulse)) +
+  geom_point(color = "blue", alpha = 0.5) +
+  geom_smooth(method = "lm", color = "red") +
+  labs(title = "Figure 1.16: Scatter Plot of Pulse vs Age with Regression Line",
+       x = "Age␣(years)",
+       y = "Pulse␣(bpm)"
+       )
+```
+
+Figure 1.16: Scatter plot of pulse measurements against age with a fitted regression line. The line highlights the overall trend in the data, although formal interpretation requires correlation and regression methods introduced later in the course.
