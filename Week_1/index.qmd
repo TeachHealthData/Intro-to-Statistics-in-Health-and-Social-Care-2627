@@ -1,0 +1,18 @@
+---
+title: "Overview"
+format: html
+---
+
+<nav class="week-topics" aria-label="Week 1 topics">
+<h2>Explore this week</h2>
+<p>Choose a topic or resource to open its page.</p>
+<div class="week-topic-links">
+<a class="week-topic-link" href="Topic1.qmd"><span>Topic 1: What is statistics?</span><span aria-hidden="true">→</span></a>
+<a class="week-topic-link" href="Topic2.qmd"><span>Topic 2: Distributions</span><span aria-hidden="true">→</span></a>
+<a class="week-topic-link" href="Topic3.qmd"><span>Topic 3: The normal distribution</span><span aria-hidden="true">→</span></a>
+<a class="week-topic-link" href="Topic4.qmd"><span>Topic 4: Multivariate Visualisation.</span><span aria-hidden="true">→</span></a>
+</div>
+</nav>
+
+
+Welcome to the course! This week you will be introduced to key concepts in statistics.
